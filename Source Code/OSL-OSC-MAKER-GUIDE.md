@@ -1,6 +1,6 @@
-# PTP v3 OSL and OSC Maker Guide
+# ProjectXodeon OSL and OSC Maker Guide
 
-This guide explains how to prepare an OSL library and an OSC script for the current Portable Terminal Platform v3 host.
+This guide explains how to prepare an OSL library and an OSC script for ProjectXodeon.
 
 ## 1. Terms and locations
 
@@ -8,13 +8,13 @@ This guide explains how to prepare an OSL library and an OSC script for the curr
 - **OSC**: a UTF-8 text file ending in <code>.osc</code>. It runs commands and checks results.
 - **Host**: <code>intern/hoofdprogramma.py</code>, which validates requests and starts OSL processes.
 - **Library**: the name before the first dot in a command, such as <code>example</code> in <code>example.echo</code>.
-- **Portable storage**: the project’s <code>filesystem/</code> directory, passed to OSLs through <code>PTP_FILESYSTEM_DIR</code>.
+- **Filesystem folder**: the selected user-data directory, passed to OSLs through <code>PROJECTXODEON_FILESYSTEM_DIR</code>. The old <code>PTP_FILESYSTEM_DIR</code> name remains available for compatibility.
 
-PTP v3 rejects v2 packages. It does not convert them. Do not put example packages in a clean distribution.
+ProjectXodeon uses the existing PTP v3 OSL protocol for package compatibility. It rejects v2 packages and does not convert them. Do not put example packages in a clean distribution.
 
-**Trust warning:** OSL packages contain executable code. PTP does not sandbox OSLs or verify their signatures. Only load packages from sources you trust.
+**Trust warning:** OSL packages contain executable code. ProjectXodeon does not sandbox OSLs or verify their signatures. Only load packages from sources you trust.
 
-Put OSL archives in <code>osl/</code> and OSC scripts in <code>osc/</code>. Relative subdirectories are allowed for OSC scripts. The host rejects absolute OSC paths and paths that escape <code>osc/</code>.
+In the packaged ZIP, place <code>filesystem/</code>, <code>osc/</code>, and <code>osl/</code> beside the EXE. The host detects and uses these sibling folders automatically, including when they are empty. If a folder is absent and has no saved setting, a command that needs it reports <code>path_not_configured</code>. Change folders using <code>path path_OSL path["..."]</code>, <code>path path_OSC path["..."]</code>, and <code>path path_filesystem path["..."]</code>. Use <code>path</code> to show selections. Use <code>path path_OSL path[]</code> (or another path name) to clear a selection. Overrides persist in <code>paths.json</code> beside the EXE. OSC paths may use relative subdirectories but must stay inside the selected OSC folder.
 
 ## 2. Build an OSL archive
 
@@ -63,7 +63,7 @@ Rules:
 
 - <code>protocol</code> must be the integer <code>3</code>.
 - <code>library</code> must start with a lowercase letter and use only lowercase letters, digits, hyphens, or underscores.
-- The archive name and manifest library must match, such as <code>osl/example.osl</code> and <code>"library": "example"</code>.
+- The archive name and manifest library must match, such as <code>example.osl</code> in the configured OSL folder and <code>"library": "example"</code>.
 - <code>version</code> must be a safe version and directory name.
 - <code>runtime</code> is required and relative. <code>entrypoint</code> is optional and relative.
 - <code>commands</code> must contain at least one valid command.
@@ -107,7 +107,7 @@ The <code>help.json</code> library, version, command names, and argument schemas
 }
 ~~~
 
-PTP shows command descriptions and argument schemas with <code>help.example</code> and <code>help.example.echo</code>.
+ProjectXodeon shows command descriptions and argument schemas with <code>help.example</code> and <code>help.example.echo</code>.
 
 ## 3. Implement the v3 process protocol
 
@@ -264,18 +264,21 @@ The host validates the dependency, loaded version, command, and argument schema.
 
 ## 5. Package and install an OSL
 
-From the folder containing <code>example-osl/</code>, create a ZIP from that directory’s contents:
+From the folder containing <code>example-osl/</code>, create a ZIP from that directory’s contents and move it into a folder you choose for OSL archives:
 
 ~~~powershell
 Compress-Archive -Path .\example-osl\* -DestinationPath .\example.zip
-Move-Item .\example.zip .\portable-terminal-platform\osl\example.osl
+$oslDirectory = "C:\OSL"
+New-Item -ItemType Directory -Force -Path $oslDirectory
+Move-Item .\example.zip (Join-Path $oslDirectory "example.osl")
 ~~~
 
-The archive filename and manifest library must match. Use relative paths inside the archive. Avoid machine-specific paths.
+The archive filename and manifest library must match. Use relative paths inside the archive. Avoid machine-specific paths inside the archive.
 
-Start PTP and try a temporary import:
+If you chose a folder other than the sibling <code>osl/</code> folder, configure it first. Then start ProjectXodeon and try a temporary import:
 
 ~~~text
+path path_OSL path["C:\\OSL"]
 import example
 help.example
 help.example.echo
@@ -288,7 +291,9 @@ For permanent installation, use:
 pimport example
 ~~~
 
-PTP validates the ZIP, manifest, help metadata, paths, runtime, handshake, and probe result. Before permanent installation it runs a declared command as a probe. The host prefers a command with no required arguments; otherwise it supplies simple type-specific values. The probe can have side effects, so make that command safe and repeatable.
+To run OSC scripts, put them in the sibling <code>osc/</code> folder or change <code>path_OSC</code>. The sibling <code>filesystem/</code> folder is passed to OSL processes through <code>PROJECTXODEON_FILESYSTEM_DIR</code> (and the compatibility alias <code>PTP_FILESYSTEM_DIR</code>), or change <code>path_filesystem</code> to use another data folder. Path overrides are saved in <code>paths.json</code> beside the EXE.
+
+ProjectXodeon validates the ZIP, manifest, help metadata, paths, runtime, handshake, and probe result. Before permanent installation it runs a declared command as a probe. The host prefers a command with no required arguments; otherwise it supplies simple type-specific values. The probe can have side effects, so make that command safe and repeatable.
 
 A failed handshake or a result with <code>success: false</code> stops installation and leaves the registry unchanged. A successful version is stored under <code>intern/osl-roots/&lt;library&gt;/&lt;version&gt;/</code> and recorded in <code>intern/installed-osls.json</code>.
 
@@ -305,13 +310,13 @@ plugin.remove name[example] version[1.0.0]
 plugin.upgrade name[example]
 ~~~
 
-<code>enable</code> activates an installed version. <code>disable</code> keeps its files and unloads it from the current host session. An enabled active version cannot be removed. <code>upgrade</code> selects the last version name in text sort order, not semantic version order. PTP does not download plugins.
+<code>enable</code> activates an installed version. <code>disable</code> keeps its files and unloads it from the current host session. An enabled active version cannot be removed. <code>upgrade</code> selects the last version name in text sort order, not semantic version order. ProjectXodeon does not download plugins.
 
 Permanent installs validate and probe in staging before using the platform lock for the final file and registry commit. Plugin registry changes use the same lock. Removal uses a transaction folder. If a removal is interrupted, startup restores the version when the registry still lists it, or completes removal when the registry no longer lists it. Use <code>plugin.enable</code> with an explicit version when version ordering matters.
 
 ## 7. Write an OSC script
 
-Declare every library and exact version before commands. The script may use only declared dependencies. Missing libraries may be imported temporarily from <code>osl/</code> and cleaned up after the script.
+Declare every library and exact version before commands. The script may use only declared dependencies. Missing libraries may be imported temporarily from the configured OSL folder and cleaned up after the script.
 
 ~~~text
 # serial example
@@ -322,7 +327,7 @@ example.echo text[Hello OSC]
 expect.contains value[Hello]
 ~~~
 
-Blank lines and lines beginning with <code>#</code> are comments. OSC files must use UTF-8. <code>oscrun</code> accepts only relative paths inside <code>osc/</code>.
+Blank lines and lines beginning with <code>#</code> are comments. OSC files must use UTF-8. <code>oscrun</code> accepts only relative paths inside the configured OSC folder.
 
 Serial checks:
 
@@ -349,13 +354,13 @@ expect second.contains value[Second]
 
 <code>on_error collect</code> is the default and reports task results and errors. <code>on_error stop</code> attempts to cancel other futures after the first task error. Tasks already running may finish before the executor closes; this does not guarantee immediate cancellation.
 
-Before execution, PTP checks every dependency, command, argument, and required capability in the script. If any parallel target lacks <code>parallel</code>, PTP rejects the whole script before it starts a serial command or task.
+Before execution, ProjectXodeon checks every dependency, command, argument, and required capability in the script. If any parallel target lacks <code>parallel</code>, ProjectXodeon rejects the whole script before it starts a serial command or task.
 
 After <code>join</code>, task checks use <code>expect task_id.equals</code>, <code>contains</code>, <code>not_empty</code>, or <code>error</code>.
 
 ## 8. Portable storage and safe packages
 
-Use <code>PTP_FILESYSTEM_DIR</code> to find the project’s portable storage. Do not hardcode a machine-specific location. This variable only passes a path; it is not a sandbox. An OSL can access other files and start processes using the permissions of the account running PTP.
+Use <code>PROJECTXODEON_FILESYSTEM_DIR</code> to find the selected filesystem folder. <code>PTP_FILESYSTEM_DIR</code> is also set for compatibility with existing OSLs. Do not hardcode a machine-specific location. These variables only pass a path; they are not a sandbox. An OSL can access other files and start processes using the permissions of the account running ProjectXodeon.
 
 The host rejects unsafe archive paths, duplicate and case-colliding paths, encrypted entries, and unsupported special files. It limits archives to 100 MB and 2,000 entries. These checks protect extraction; they do not prove an OSL program is safe.
 
@@ -366,7 +371,7 @@ The host rejects unsafe archive paths, duplicate and case-colliding paths, encry
 - <code>invalid_capabilities</code>: the list is empty, unknown, or duplicated.
 - <code>undeclared_dependency</code>: an OSC uses a library without a <code>requires</code> line.
 - <code>dependency_version_mismatch</code>: the loaded version differs from the required version.
-- <code>invalid_osc_path</code>: the script path is absolute or escapes <code>osc/</code>.
+- <code>invalid_osc_path</code>: the script path is absolute or escapes the configured OSC folder.
 - <code>pimport_probe_failed</code>: the probe returned failure; installation did not proceed.
 - <code>startup_timeout</code> or <code>heartbeat_timeout</code>: the OSL exceeded host time limits.
 
@@ -387,4 +392,4 @@ The host rejects unsafe archive paths, duplicate and case-colliding paths, encry
 - No machine-specific paths, credentials, or personal data are included.
 - OSL and OSC files are placed in the correct folders.
 
-For project architecture, current folder status, and historical test notes, see the [complete PTP project documentation](PTP-PROJECTDOCUMENTATIE.md).
+The host entry point for an executable package is <code>intern/hoofdprogramma.py</code>. The development staging folder includes a Windows x64 release builder that runs a startup smoke test and ZIP integrity check. For build instructions and known packaging gaps, see the [README](README.md) and [roadmap](ROADMAP.md). For the full protocol and host behavior, see the [ProjectXodeon documentation](PROJECTXODEON-DOCUMENTATIE.md).
