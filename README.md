@@ -27,10 +27,6 @@ Click the button above to visit the official Releases page and download the late
 4. Extract it if necessary.
 5. Launch Project Xodeon.
 
-## Screenshots
-
-_Add screenshots of Project Xodeon here._
-
 ## Support
 
 Found a bug or have a suggestion? Open an issue in this repository.
