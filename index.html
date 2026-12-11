@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Xodeon — Portable Terminal Platform for Windows</title>
+  <meta name="description" content="Project Xodeon is a portable command-line platform for Windows. Run OSL libraries, manage installed plugins and automate workflows with OSC scripts. No separate Python installation required.">
+  <meta name="theme-color" content="#070b14">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Project Xodeon — Your terminal. Without the setup.">
+  <meta property="og:description" content="A portable command-line platform built to run OSL libraries and automate workflows with OSC scripts.">
+  <meta property="og:site_name" content="Project Xodeon">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Project Xodeon — Portable Terminal Platform">
+  <meta name="twitter:description" content="A portable command-line platform built to run OSL libraries and automate workflows with OSC scripts.">
+
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== Header ===================== -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Project Xodeon — home">
+        <img src="assets/logo.svg" alt="" width="30" height="30">
+        <span>Project Xodeon</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <span class="bars" aria-hidden="true"></span>
+      </button>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#documentation">Documentation</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="https://github.com/xodeonlabs/ProjectXodeon" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a class="btn btn-primary btn-sm" href="https://github.com/xodeonlabs/ProjectXodeon/releases" target="_blank" rel="noopener noreferrer">Download</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== Hero ===================== -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badges">
+            <span class="badge"><span class="dot" aria-hidden="true"></span>v1.0.0</span>
+            <span class="badge">Windows</span>
+            <span class="badge">Portable Terminal Platform</span>
+          </div>
+          <h1 id="hero-title">Your terminal. <span class="accent">Without the setup.</span></h1>
+          <p class="lead">Meet Project Xodeon — a portable command-line platform built to run OSL libraries and automate workflows with OSC scripts.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="https://github.com/xodeonlabs/ProjectXodeon/releases" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              Download for Windows
+            </a>
+            <a class="btn btn-secondary btn-lg" href="https://github.com/xodeonlabs/ProjectXodeon" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              GitHub
+            </a>
+          </div>
+          <p class="hero-note">Bundled Windows Python runtime included. No separate Python installation required.</p>
+        </div>
+
+        <figure style="margin:0">
+          <div class="terminal" role="img" aria-label="Terminal preview listing the example commands help, import example, pimport example, oscrun checks/basic and plugin.list">
+            <div class="terminal-bar">
+              <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="terminal-title">Project Xodeon — terminal</span>
+            </div>
+            <div class="terminal-body" aria-hidden="true">
+              <div class="line"><span class="comment"># show available commands</span></div>
+              <div class="line"><span class="prompt">xodeon&gt;</span><span class="cmd">help</span></div>
+              <div class="line"><span class="comment"># load a library for this session only</span></div>
+              <div class="line"><span class="prompt">xodeon&gt;</span><span class="cmd">import <span class="arg">example</span></span></div>
+              <div class="line"><span class="comment"># install a library permanently</span></div>
+              <div class="line"><span class="prompt">xodeon&gt;</span><span class="cmd">pimport <span class="arg">example</span></span></div>
+              <div class="line"><span class="comment"># run an OSC script</span></div>
+              <div class="line"><span class="prompt">xodeon&gt;</span><span class="cmd">oscrun <span class="arg">checks/basic</span></span></div>
+              <div class="line"><span class="comment"># list installed libraries</span></div>
+              <div class="line"><span class="prompt">xodeon&gt;</span><span class="cmd">plugin.list</span></div>
+              <div class="line"><span class="prompt">xodeon&gt;</span><span class="cursor"></span></div>
+            </div>
+          </div>
+          <figcaption class="terminal-caption">Static preview of example commands. Nothing is executed here.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== Features ===================== -->
+    <section id="features" class="section-alt" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Features</span>
+          <h2 id="features-title">Everything the platform does, in one portable package.</h2>
+          <p>Project Xodeon combines an interactive terminal, a library system and a scripting layer, all running from a folder you control.</p>
+        </div>
+
+        <div class="feature-grid reveal">
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg></div>
+            <h3>Portable Windows Runtime</h3>
+            <p>Project Xodeon includes its own bundled Windows Python runtime. No separate Python installation is required.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3"/><path d="M13 15h4"/></svg></div>
+            <h3>Interactive Terminal</h3>
+            <p>Users can execute commands directly through the terminal.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12l4 4v12H4Z"/><path d="M16 4v4h4"/><path d="M9 13h6"/><path d="M9 17h6"/></svg></div>
+            <h3>OSL Library Support</h3>
+            <p>Project Xodeon supports <code>.osl</code> library archives.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <h3>Temporary Imports</h3>
+            <p>The <code>import</code> command loads a library for the current session only.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></div>
+            <h3>Permanent Installation</h3>
+            <p>The <code>pimport</code> command validates, probes and permanently installs a library.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/><circle cx="8" cy="6" r="1.6" fill="currentColor"/><circle cx="16" cy="12" r="1.6" fill="currentColor"/><circle cx="10" cy="18" r="1.6" fill="currentColor"/></svg></div>
+            <h3>Plugin Management</h3>
+            <p>Users can list, inspect, enable, disable, upgrade and remove installed library versions.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h9l5 5v11H5Z"/><path d="M14 4v5h5"/><path d="m9 14 2 2 4-4"/></svg></div>
+            <h3>OSC Automation</h3>
+            <p>Project Xodeon supports <code>.osc</code> scripts that combine multiple commands.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10"/><path d="m11 4 3 3-3 3"/><path d="M20 17H10"/><path d="m13 14-3 3 3 3"/></svg></div>
+            <h3>Parallel Execution</h3>
+            <p>OSC scripts can execute multiple tasks concurrently.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3 12l5 5"/><path d="m16 7 5 5-5 5"/><path d="m14 5-4 14"/></svg></div>
+            <h3>Protocol v3</h3>
+            <p>Project Xodeon uses its own structured communication protocol. Libraries must successfully complete the v3 handshake.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <h3>Command Validation</h3>
+            <p>The host validates command names, arguments, required parameters and supported data types.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.3 7.2 15.7 10.8"/><path d="m8.3 16.8 7.4-3.6"/></svg></div>
+            <h3>Dependency Management</h3>
+            <p>Libraries can declare exact-version dependencies on other libraries.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></div>
+            <h3>Portable Filesystem</h3>
+            <p>The platform has its own <code>filesystem/</code> directory for portable data.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== How it works ===================== -->
+    <section id="documentation" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Getting started</span>
+          <h2 id="how-title">Up and running in three steps.</h2>
+          <p>No installer and no separate runtime. Download, extract and launch.</p>
+        </div>
+
+        <ol class="steps reveal">
+          <li class="step">
+            <div class="step-num">STEP 01</div>
+            <h3>Download</h3>
+            <p>Visit the official <a class="inline-code" href="https://github.com/xodeonlabs/ProjectXodeon/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a> page and download the latest Windows release.</p>
+          </li>
+          <li class="step">
+            <div class="step-num">STEP 02</div>
+            <h3>Extract</h3>
+            <p>Extract the downloaded archive into a folder of your choice.</p>
+          </li>
+          <li class="step">
+            <div class="step-num">STEP 03</div>
+            <h3>Launch</h3>
+            <p>Run <code>start.bat</code> to start Project Xodeon.</p>
+          </li>
+        </ol>
+
+        <p class="steps-note reveal">Once the terminal is open, type <code>help</code> to see the available commands.</p>
+      </div>
+    </section>
+
+    <!-- ===================== Commands ===================== -->
+    <section id="commands" class="section-alt" aria-labelledby="commands-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Command examples</span>
+          <h2 id="commands-title">Useful commands at a glance.</h2>
+          <p>Arguments are passed as <code>key[value]</code> pairs. Replace <code>example</code> with the name of your library.</p>
+        </div>
+
+        <div class="cmd-table-wrap reveal">
+          <table class="cmd-table">
+            <caption>Terminal commands</caption>
+            <thead>
+              <tr><th scope="col">Command</th><th scope="col">Description</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code class="cmd-code"><span class="verb">help</span></code></td>
+                <td>Show available terminal commands</td>
+              </tr>
+              <tr>
+                <td><code class="cmd-code"><span class="verb">import</span> example</code></td>
+                <td>Load a library temporarily</td>
+              </tr>
+              <tr>
+                <td><code class="cmd-code"><span class="verb">pimport</span> example</code></td>
+                <td>Install a library permanently</td>
+              </tr>
+              <tr>
+                <td><code class="cmd-code"><span class="verb">plugin.list</span></code></td>
+                <td>List installed libraries</td>
+              </tr>
+              <tr>
+                <td><code class="cmd-code"><span class="verb">plugin.inspect</span> <span class="key">name</span>[<span class="val">example</span>]</code></td>
+                <td>Inspect an installed library</td>
+              </tr>
+              <tr>
+                <td><code class="cmd-code"><span class="verb">plugin.enable</span> <span class="key">name</span>[<span class="val">example</span>] <span class="key">version</span>[<span class="val">1.0.0</span>]</code></td>
+                <td>Enable a library version</td>
+              </tr>
+              <tr>
+                <td><code class="cmd-code"><span class="verb">plugin.disable</span> <span class="key">name</span>[<span class="val">example</span>]</code></td>
+                <td>Disable a library</td>
+              </tr>
+              <tr>
+                <td><code class="cmd-code"><span class="verb">plugin.remove</span> <span class="key">name</span>[<span class="val">example</span>] <span class="key">version</span>[<span class="val">1.0.0</span>]</code></td>
+                <td>Remove a library version</td>
+              </tr>
+              <tr>
+                <td><code class="cmd-code"><span class="verb">oscrun</span> checks/basic</code></td>
+                <td>Run an OSC script</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== OSL & OSC ===================== -->
+    <section id="osl-osc" aria-labelledby="osl-osc-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Core concepts</span>
+          <h2 id="osl-osc-title">Two building blocks: libraries and scripts.</h2>
+          <p>An OSL adds capabilities to Project Xodeon. An OSC puts those capabilities to work.</p>
+        </div>
+
+        <div class="compare reveal">
+          <article class="compare-card">
+            <span class="compare-tag">.osl</span>
+            <h3>OSL – Xodeon Library</h3>
+            <p class="kind">The building block that provides commands.</p>
+            <p>An OSL is a ZIP archive with the <code>.osl</code> extension. It contains a manifest, help information, a runtime and potentially other required files.</p>
+            <p>Libraries declare their commands, argument types, capabilities and dependencies.</p>
+            <ul class="check-list">
+              <li>ZIP archive with the <code>.osl</code> extension</li>
+              <li>Contains a manifest, help information and a runtime</li>
+              <li>Declares commands, argument types, capabilities and dependencies</li>
+            </ul>
+          </article>
+
+          <article class="compare-card">
+            <span class="compare-tag">.osc</span>
+            <h3>OSC – Xodeon Script</h3>
+            <p class="kind">The automation layer that uses commands.</p>
+            <p>An OSC is a UTF-8 text file ending in <code>.osc</code>.</p>
+            <p>It allows users to combine multiple OSL commands, check their results and execute tasks in parallel.</p>
+            <ul class="check-list">
+              <li>UTF-8 text file ending in <code>.osc</code></li>
+              <li>Combines multiple OSL commands</li>
+              <li>Checks results and runs tasks in parallel</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="compare-summary reveal">
+          <div><strong>In short, an OSL</strong> is a packaged library that provides commands.</div>
+          <div><strong>In short, an OSC</strong> is a plain-text script that combines those commands.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Security ===================== -->
+    <section id="security" class="section-alt" aria-labelledby="security-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Security</span>
+          <h2 id="security-title">Read this before installing a library.</h2>
+        </div>
+
+        <div class="security-notice reveal" role="note" aria-label="Security notice">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19Z"/><path d="M12 10v5"/><path d="M12 18h.01"/></svg>
+          </div>
+          <div>
+            <h3>Important security notice</h3>
+            <p>OSL packages contain executable code. Project Xodeon validates package structure and protocol handshakes, but it does not sandbox OSLs or verify their signatures. OSL libraries run with the permissions of the account running Project Xodeon. Only install packages from sources you trust.</p>
+          </div>
+        </div>
+
+        <ul class="security-grid reveal">
+          <li class="security-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            <div><strong>Protocol compatibility</strong>OSL v2 packages are not automatically compatible with Protocol v3.</div>
+          </li>
+          <li class="security-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            <div><strong>No automatic conversion</strong>There is no automatic conversion from v2 to v3.</div>
+          </li>
+          <li class="security-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            <div><strong>No general sandbox</strong>Project Xodeon does not provide a general sandbox.</div>
+          </li>
+          <li class="security-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            <div><strong>No automatic downloads</strong>Project Xodeon does not automatically download plugins.</div>
+          </li>
+          <li class="security-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            <div><strong>No built-in AI</strong>Project Xodeon has no built-in AI feature.</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== Download ===================== -->
+    <section id="download" class="download" aria-labelledby="download-title">
+      <div class="container">
+        <div class="download-panel reveal">
+          <h2 id="download-title">Take your terminal with you.</h2>
+          <p>Download Project Xodeon and get started with a portable command-line environment.</p>
+          <a class="btn btn-primary btn-lg" href="https://github.com/xodeonlabs/ProjectXodeon/releases" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Download for Windows
+          </a>
+          <div class="download-meta">
+            <span class="badge">v1.0.0</span>
+            <span class="badge">Windows</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== Footer ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="#home" aria-label="Project Xodeon — back to top">
+            <img src="assets/logo.svg" alt="" width="30" height="30">
+            <span>Project Xodeon</span>
+          </a>
+          <p>A portable command-line platform for Windows. Run OSL libraries, manage installed plugins and automate workflows with OSC scripts.</p>
+        </div>
+
+        <nav class="footer-col" aria-label="Project links">
+          <h4>Project</h4>
+          <ul>
+            <li><a href="https://github.com/xodeonlabs/ProjectXodeon" target="_blank" rel="noopener noreferrer">GitHub repository</a></li>
+            <li><a href="https://github.com/xodeonlabs/ProjectXodeon/releases" target="_blank" rel="noopener noreferrer">Releases</a></li>
+            <li><a href="https://github.com/xodeonlabs/ProjectXodeon/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Page sections">
+          <h4>On this page</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#documentation">Documentation</a></li>
+            <li><a href="#security">Security</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="year">2026</span> Project Xodeon. All rights reserved.</span>
+        <span>Portable Terminal Platform &middot; v1.0.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Mobile navigation
+      var toggle = document.querySelector(".nav-toggle");
+      var menu = document.getElementById("primary-nav");
+      function setMenu(open) {
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        menu.classList.toggle("is-open", open);
+      }
+      toggle.addEventListener("click", function () {
+        setMenu(toggle.getAttribute("aria-expanded") !== "true");
+      });
+      menu.addEventListener("click", function (e) {
+        if (e.target.closest("a")) setMenu(false);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") setMenu(false);
+      });
+
+      // Current year
+      var y = document.getElementById("year");
+      if (y) y.textContent = new Date().getFullYear();
+
+      // Reveal on scroll
+      var items = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        items.forEach(function (el) { io.observe(el); });
+      } else {
+        items.forEach(function (el) { el.classList.add("is-visible"); });
+      }
+    })();
+  </script>
+</body>
+</html>
