@@ -4,7 +4,7 @@ Project Xodeon is a portable terminal for Windows 10 and 11 (x64). The Windows d
 
 [![Download Project Xodeon for Windows](windows-button.png)](https://github.com/XodeonLabsBE/ProjectXodeon/releases/latest/download/ProjectXodeon-Windows-x64.zip)
 
-[Download the Windows ZIP](https://github.com/XodeonLabsBE/ProjectXodeon/releases/latest/download/ProjectXodeon-Windows-x64.zip) · [Release notes](https://github.com/XodeonLabsBE/ProjectXodeon/releases/latest) · [Wiki](https://github.com/XodeonLabsBE/ProjectXodeon/wiki) · [Quick start](ProjectXodeon/ProjectXodeon/fast_start.md) · [Command reference](ProjectXodeon/ProjectXodeon/README/PROJECTXODEON-DOCUMENTATIE.md)
+[Download the Windows ZIP](https://github.com/XodeonLabsBE/ProjectXodeon/releases/latest/download/ProjectXodeon-Windows-x64.zip) · [Release notes](https://github.com/XodeonLabsBE/ProjectXodeon/releases/latest) · [Website](https://project.xodeonlabs.be/) · [Wiki](https://github.com/XodeonLabsBE/ProjectXodeon/wiki) · [Quick start](ProjectXodeon/ProjectXodeon/fast_start.md) · [Command reference](ProjectXodeon/ProjectXodeon/README/PROJECTXODEON-DOCUMENTATIE.md)
 
 The English interface and all ten OSLs ship together starting with **v0.3.1**. If you have the older runner, extract the new package into a fresh folder.
 
@@ -21,6 +21,8 @@ echo.echo text["Hello from Project Xodeon"]
 The last command prints **Hello from Project Xodeon**. Type `help.echo` to see the loaded commands or `oscrun welcome` to run the included example.
 
 ## Included libraries
+
+See the [OSL command examples](https://github.com/XodeonLabsBE/ProjectXodeon/wiki/OSL-libraries) or [write an OSC script](https://github.com/XodeonLabsBE/ProjectXodeon/wiki/OSC-scripts) to combine several commands.
 
 | OSL | What it does |
 | --- | --- |
