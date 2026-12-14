@@ -1,79 +1,47 @@
-# ProjectXodeon
+# Project Xodeon v0.3.1 · Runner guide
 
-ProjectXodeon is a portable command-line host for local OSL libraries and OSC scripts. It validates library metadata, runs each OSL command in a child process, and checks OSL/OSC results.
+[Setup](../fast_start.md) · [Commands](PROJECTXODEON-DOCUMENTATIE.md) · [Protocol and grammar](OSL-OSC-MAKER-GUIDE.md) · [Limitations](ROADMAP.md)
 
-ProjectXodeon uses the existing PTP v3 OSL protocol for package compatibility. It refuses incompatible v2 packages and does not migrate them automatically. ProjectXodeon is a prototype, not a full operating system or a general sandbox.
+## How the runner works
 
-**Trust warning:** OSL packages contain executable code. ProjectXodeon does not sandbox OSLs or verify their signatures. Only load packages from sources you trust.
+Project Xodeon separates the terminal, the code that implements a command and the script that coordinates commands. The Windows starter owns the prompt, directory settings, plugin registry and execution lifecycle. Libraries supply the application-specific behavior. Scripts describe a sequence of calls and checks.
 
-Start with [Quick start](../fast_start.md). The Windows ZIP contains the English terminal, documentation and three empty folders. No libraries, scripts, tests or saved settings are included.
+| Component | Responsibility |
+| --- | --- |
+| `ProjectXodeon.exe` | Parses input, checks command schemas, manages imports and starts library processes |
+| `osl/` | Holds removable ZIP-format library archives with the `.osl` extension |
+| `osc/` | Holds plain-text scripts with the `.osc` extension |
+| `filesystem/` | Supplies the default data directory to library processes |
+| `fast_start.md` and `README/` | Describe startup, terminal commands, script grammar, the library protocol and limitations |
 
-## Project contents
+### From command to response
 
-| Path | Purpose |
-|---|---|
-| `ProjectXodeon.exe` | Portable Windows terminal. |
-| `osl/` | Empty folder for optional libraries. |
-| `osc/` | Empty folder for your scripts. |
-| `filesystem/` | Empty folder for data. |
-| <code>intern/osl-roots/</code> | Permanently installed OSL versions. |
-| <code>intern/temp-osl/</code> | Session imports and staging files; stale session data is cleaned at startup. |
-| <code>intern/installed-osls.json</code> | Persistent plugin registry, created on first permanent install. |
-| <code>paths.json</code> | Created as needed to save changes to the external folder paths beside the app. |
+1. At startup the runner resolves directory settings, prepares its working directories, attempts registry recovery and restores enabled permanent installations. The startup list only scans archive names.
+2. The terminal handles control syntax such as import, path selection and script execution. It reserves `help` and `plugin` for host operations and `exit` to close the session. For an ordinary `library.command` call the runner looks up the loaded OSL and the exact command in its manifest.
+3. The host checks argument names and required values and converts inputs to the declared types. Missing libraries or invalid inputs stop dispatch before the runtime is invoked.
+4. The runner starts the package runtime as a child process. The runtime confirms its identity and capabilities and sends a heartbeat before completing the request.
+5. The host validates the structured response and displays the returned terminal text or error. It uses the protocol status for error handling. A string that resembles an error remains text when the call succeeded.
+6. At the end of a script the runner unloads only the dependencies it imported for that run. Ending the terminal session removes its temporary extraction directory.
 
-## ZIP and executable layout
+### Three kinds of state
 
-The runnable EXE belongs at the top level of the ZIP, beside the three external data folders:
+| State | Inspect it with | Lifetime |
+| --- | --- | --- |
+| Available archive | `plugin.available` | While the file is in the selected directory |
+| Loaded library | `help` | During a temporary import or while an installation is enabled in the session |
+| Registered version | `plugin.list` and `plugin.inspect` | Until the installed version is removed |
 
-~~~text
-Project Xodeon v0.3.1/
-├── ProjectXodeon.exe
-├── filesystem/
-├── osc/
-├── osl/
-├── fast_start.md
-└── README/
-~~~
+An archive can be available without being loaded. An installed version can remain enabled after its original archive has been removed. The active filesystem directory belongs to the user. It is separate from the temporary directory used for installation probes.
 
-When the EXE starts, it automatically uses sibling <code>filesystem/</code>, <code>osc/</code>, and <code>osl/</code> folders if they exist. Extract the whole ZIP before starting the terminal. If one is absent and has no saved path, the relevant command reports <code>path_not_configured</code>. Use the <code>path</code> command to change a folder; changes are saved in <code>paths.json</code> beside the EXE and take precedence over sibling defaults. The EXE does not modify itself.
+## Add, replace or remove a library
 
-## Start
+- **Add** a trusted protocol v3 archive to the OSL folder. Its filename must match its manifest, using `<name>.osl` for a library named `<name>`. Enter `plugin.available`, then `import <name>`. Listing files does not execute them.
+- **Replace** a temporary library by copying the new archive over the old file after the current command finishes. On the next command the runner checks the source path and file metadata and drops stale session copies. Run `import <name>` again to load the new version. Finish copying before importing.
+- **Remove** an unwanted archive from `osl/`. A temporary import disappears on the next command. You can remove all ten starter files. The terminal does not reinstall them.
+- **Permanent installations** have their own copy. Deleting the archive leaves that copy installed. Check `plugin.list`, disable the active version and remove it with `plugin.remove` if you also want to uninstall it.
 
-Open <code>ProjectXodeon.exe</code> in the extracted folder. Type <code>help</code> in the terminal. Type <code>exit</code> to close it.
+Only load OSLs you trust. They contain executable code and run with your Windows account’s permissions. Read the dependencies of any OSC script before running it.
 
-For the short setup instructions, see [Quick start](../fast_start.md).
+## Separate reference material
 
-## Common commands
-
-Library and script examples require the corresponding files, supplied separately.
-
-- <code>plugin.available</code> lists available OSL archives in the selected folder.
-
-- <code>import echo</code> loads <code>echo.osl</code> from the configured OSL folder for the current session.
-- <code>pimport text</code> probes and permanently installs the library from the configured OSL folder.
-- <code>echo.echo text[hello]</code> runs a loaded library command.
-- <code>oscrun welcome</code> runs <code>welcome.osc</code> from the configured OSC folder.
-- <code>path path_OSL path["C:\\OSL"]</code> changes the OSL archive folder.
-- <code>path path_OSC path["C:\\OSC"]</code> changes the OSC script folder.
-- <code>path path_filesystem path["C:\\ProjectXodeon data"]</code> changes the folder passed to OSLs.
-- <code>path</code> shows the current folders. Selected paths may be anywhere on the computer; missing folders are created. Use <code>path path_OSL path[]</code> (and the other path names) to clear a selection.
-- <code>plugin.list</code> lists permanent plugins.
-
-## Portable storage
-
-ProjectXodeon writes folder settings, installed libraries and temporary session data next to the executable. Extract it into a writable folder. Each optional library supplies its own runtime.
-
-The full interface, protocol, registry behavior, OSC syntax, and security limits are described in the [complete project documentation](PROJECTXODEON-DOCUMENTATIE.md). The [OSL and OSC Maker Guide](OSL-OSC-MAKER-GUIDE.md) explains how to prepare packages and scripts.
-
-## Important limits
-
-- OSL packages contain executable code. Only load packages you trust.
-- Unexpected internal errors and raw OSL standard-error output are hidden from terminal output to avoid leaking local details.
-- <code>PROJECTXODEON_FILESYSTEM_DIR</code> passes the filesystem path to OSLs. <code>PTP_FILESYSTEM_DIR</code> remains available for compatibility with existing OSLs. Neither variable sandboxes OSLs.
-- Commands that need an unset folder return <code>path_not_configured</code> and show the exact <code>path</code> command to configure it.
-- <code>plugin.upgrade</code> sorts version names as text, not semver.
-- OSC preflight rejects a parallel task unless its OSL declares the <code>parallel</code> capability. It checks the full script before starting commands.
-- Registry changes are serialized. Interrupted removals are recovered at startup from the registry commit state.
-- OSL packages may need a runtime suitable for each target platform.
-
-See [ROADMAP.md](ROADMAP.md) for known gaps. The release archive omits the build script, virtual environment, development test scripts, and detailed test report.
+The [OSL catalog](https://github.com/XodeonLabsBE/ProjectXodeon/blob/main/docs/OSL-LIBRARIES.md) describes the ten starter libraries. The [OSC catalog](https://github.com/XodeonLabsBE/ProjectXodeon/blob/main/docs/OSC-SCRIPTS.md) describes five independent scripts. These catalogs are available online. The standalone ZIP contains the runner documentation and empty data folders.

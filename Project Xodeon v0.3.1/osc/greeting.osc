@@ -1,0 +1,7 @@
+requires echo@1.0.0
+requires text@1.0.0
+
+echo.echo text["Hello"]
+expect.equals value["Hello"]
+text.upper text["Project Xodeon"]
+expect.contains value[XODEON]

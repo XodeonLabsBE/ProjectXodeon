@@ -1,35 +1,26 @@
-# ProjectXodeon Roadmap
+# Project Xodeon v0.3.1 · Changes and limitations
 
-This file separates current source behavior from work that remains. “Implemented” describes code that exists; it does not mean the current working copy was just tested.
+## Current behavior
 
-## Implemented in the host
+- The Windows starter, help, settings and diagnostics are in English. A library controls its own output language.
+- The standalone Windows ZIP contains empty data folders. The extracted project on `main` includes ten removable libraries and five OSC scripts. Neither distribution includes a preconfigured plugin registry.
+- `plugin.available` reads the current folder. A temporary import is discarded before the next command when its archive disappears or its file identity, size or timestamps change. Use `import` again after replacing it.
+- UTF-8 scripts work with or without a BOM. Validation checks all parallel groups, task references and matching `join` lines before starting any command. The runner evaluates error assertions using the result status, even when successful output begins with `ERROR`.
+- Permanent installation can use a probe defined by the package. Startup can recover interrupted removals and recognized stale staging data.
 
-- ProjectXodeon v3 manifest validation and handshake matching, using the existing PTP v3 OSL protocol.
-- Temporary <code>import</code> and permanent <code>pimport</code> flows.
-- Probe failure handling before installation and registry update.
-- Per-library version registry, enable/disable, and removal commands.
-- A platform lock for permanent-install commits and registry changes, with atomic registry writes.
-- Removal transactions that restore a version when the registry still lists it, or complete removal after the registry no longer lists it.
-- Host-managed OSL composition with dependency, cycle, and depth checks.
-- OSC preflight for dependencies, arguments, and capabilities before any script command runs.
-- Parallel OSC task batches gated by the target OSL's declared <code>parallel</code> capability.
-- Filesystem path handoff through <code>PROJECTXODEON_FILESYSTEM_DIR</code>, with <code>PTP_FILESYSTEM_DIR</code> retained for OSL compatibility.
-- Process timeouts and child-process cleanup, including Windows Job Objects.
-- Startup cleanup for known ProjectXodeon staging directories and temporary registry files.
+## Known limitations and workarounds
 
-## Known gaps
+| Area | What to expect |
+| --- | --- |
+| Trust | OSLs run executable code with your account’s permissions. The host checks structure and protocol, without signature verification or a general sandbox. Review libraries and scripts before use. |
+| Platform | This distribution targets Windows x64. Each library supplies a compatible runtime. |
+| File changes | The host checks metadata between commands. It does not interrupt an active call or monitor files continuously. Finish copying an archive before importing it. Restart after a replacement that preserves every tracked metadata field. |
+| Permanent installations | Replacing a source archive does not update an installed version. Registry changes made by another session do not immediately refresh this session’s loaded code. Reopen the terminal when needed. |
+| Version ordering | `plugin.upgrade` sorts text. Choose a version explicitly with `plugin.enable` when numeric order matters. |
+| Parallel work | Concurrent tasks can complete in either order. Cancellation cannot undo earlier writes or guarantee that running tasks stop. |
+| Recovery | Keep backups. The startup cleanup handles recognized transactions and stages. Manual registry edits, disk damage or power loss can still require a fresh installation. |
+| Compatibility | Old v2 libraries need an updated manifest and a compatible runtime. The runner has no automatic v2 conversion or package downloader. |
 
-1. **Live session refresh.** Registry changes read the latest registry while holding the platform lock, so concurrent writes preserve each other. Libraries already loaded into another running terminal are not automatically enabled or disabled in that session.
-2. **Recovery scope.** Startup recovers recorded interrupted removals and cleans recognized stale staging data. It does not repair arbitrary registry corruption, manual changes, or every power-loss scenario.
-3. **Version ordering.** <code>plugin.upgrade</code> sorts version names as text rather than semantic versions. Use <code>plugin.enable</code> with an explicit version when the selected version matters.
-4. **Trust and resource limits.** OSL packages are executable code. The platform has no signature verification, general sandbox, or resource quota.
-5. **Portable runtime scope.** The packaged host targets Windows x64. OSL packages may need a runtime suitable for each target platform.
-6. **Executable packaging.** The development staging folder has a Windows x64 PyInstaller and ZIP builder with startup and archive checks. The ZIP places the EXE beside <code>filesystem/</code>, <code>osc/</code>, and <code>osl/</code>; the frozen app requires write access beside the executable for <code>paths.json</code> and <code>intern/</code> application data. Code signing and validation on each intended Windows configuration remain future work.
+## Reporting a problem
 
-## Current workspace state
-
-ProjectXodeon automatically uses sibling <code>filesystem/</code>, <code>osc/</code>, and <code>osl/</code> folders when present. Users can change these paths with the <code>path</code> command; overrides are saved in <code>paths.json</code> beside the app. If a folder is absent and has no saved setting, operations that need it report <code>path_not_configured</code>.
-
-## Verification status
-
-The detailed test report and test sources stay in the development workspace and are excluded from the release archive. The release builder excludes development caches and session artifacts. Build the Windows executable on Windows x64; Linux source checks do not validate the Windows binary.
+[Open an issue](https://github.com/XodeonLabsBE/ProjectXodeon/issues) with the Windows version, whether you used the clean ZIP or the starter folder, exact OSL versions and minimal reproduction steps. Include the observed error and what you expected. Omit credentials and personal information.
