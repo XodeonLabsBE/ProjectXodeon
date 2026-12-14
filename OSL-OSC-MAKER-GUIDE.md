@@ -1,390 +1,73 @@
-# PTP v3 OSL and OSC Maker Guide
-
-This guide explains how to prepare an OSL library and an OSC script for the current Portable Terminal Platform v3 host.
-
-## 1. Terms and locations
-
-- **OSL**: a ZIP archive ending in <code>.osl</code>. It provides commands.
-- **OSC**: a UTF-8 text file ending in <code>.osc</code>. It runs commands and checks results.
-- **Host**: <code>intern/hoofdprogramma.py</code>, which validates requests and starts OSL processes.
-- **Library**: the name before the first dot in a command, such as <code>example</code> in <code>example.echo</code>.
-- **Portable storage**: the project’s <code>filesystem/</code> directory, passed to OSLs through <code>PTP_FILESYSTEM_DIR</code>.
-
-PTP v3 rejects v2 packages. It does not convert them. Do not put example packages in a clean distribution.
-
-**Trust warning:** OSL packages contain executable code. PTP does not sandbox OSLs or verify their signatures. Only load packages from sources you trust.
-
-Put OSL archives in <code>osl/</code> and OSC scripts in <code>osc/</code>. Relative subdirectories are allowed for OSC scripts. The host rejects absolute OSC paths and paths that escape <code>osc/</code>.
-
-## 2. Build an OSL archive
-
-A typical package contains:
-
-~~~text
-example-osl/
-├── manifest.json
-├── help.json
-├── runtime/
-│   └── python.exe
-└── src/
-    └── main.py
-~~~
-
-The manifest must name a runtime file inside the archive. The <code>entrypoint</code> field is optional. If present, it must point to a file inside the archive. Include files needed by the OSL on its target platform.
-
-### Manifest example
-
-~~~json
-{
-  "protocol": 3,
-  "library": "example",
-  "version": "1.0.0",
-  "capabilities": ["commands"],
-  "runtime": "runtime/python.exe",
-  "entrypoint": "src/main.py",
-  "commands": {
-    "echo": {
-      "arguments": {
-        "text": {
-          "type": "string",
-          "required": true
-        },
-        "prefix": {
-          "type": "string",
-          "required": false
-        }
-      }
-    }
-  }
-}
-~~~
-
-Rules:
-
-- <code>protocol</code> must be the integer <code>3</code>.
-- <code>library</code> must start with a lowercase letter and use only lowercase letters, digits, hyphens, or underscores.
-- The archive name and manifest library must match, such as <code>osl/example.osl</code> and <code>"library": "example"</code>.
-- <code>version</code> must be a safe version and directory name.
-- <code>runtime</code> is required and relative. <code>entrypoint</code> is optional and relative.
-- <code>commands</code> must contain at least one valid command.
-- Argument types are <code>string</code>, <code>integer</code>, <code>number</code>, and <code>boolean</code>. Each argument declares a boolean <code>required</code> value.
-- <code>capabilities</code> must be a non-empty list of unique values from <code>commands</code>, <code>compose</code>, and <code>parallel</code>.
-- Optional dependencies use exact <code>library@version</code> names.
-
-Example dependency:
-
-~~~json
-{
-  "dependencies": ["helper@1.0.0"]
-}
-~~~
-
-The host checks <code>compose</code> when an OSL sends a nested call. An OSC command used in a parallel task must declare the <code>parallel</code> capability. The host checks this before it starts any command from the script.
-
-### Help metadata
-
-The <code>help.json</code> library, version, command names, and argument schemas must match the manifest.
-
-~~~json
-{
-  "library": "example",
-  "version": "1.0.0",
-  "commands": {
-    "echo": {
-      "description": "Returns the supplied text.",
-      "arguments": {
-        "text": {
-          "type": "string",
-          "required": true
-        },
-        "prefix": {
-          "type": "string",
-          "required": false
-        }
-      }
-    }
-  }
-}
-~~~
-
-PTP shows command descriptions and argument schemas with <code>help.example</code> and <code>help.example.echo</code>.
-
-## 3. Implement the v3 process protocol
-
-The host starts one process for each OSL command and sends one JSON request on standard input. The request includes the protocol number, request and task IDs, library, version, command, typed arguments, capabilities, command names, and composition data.
-
-The OSL sends JSON lines to standard output in this order:
-
-1. One <code>ready</code> message.
-2. One or more <code>active</code> heartbeat messages.
-3. One final <code>result</code> message.
-
-Example ready message:
-
-~~~json
-{
-  "type": "ready",
-  "request_id": "request-id",
-  "protocol": 3,
-  "library": "example",
-  "version": "1.0.0",
-  "capabilities": ["commands"],
-  "commands": ["echo"]
-}
-~~~
-
-Heartbeat:
-
-~~~json
-{
-  "type": "active",
-  "request_id": "request-id"
-}
-~~~
-
-Successful result:
-
-~~~json
-{
-  "type": "result",
-  "request_id": "request-id",
-  "success": true,
-  "terminal": "Hello",
-  "data": {"text": "Hello"},
-  "error": null
-}
-~~~
-
-Failed result:
-
-~~~json
-{
-  "type": "result",
-  "request_id": "request-id",
-  "success": false,
-  "terminal": null,
-  "data": null,
-  "error": {
-    "code": "example_error",
-    "message": "The requested operation failed."
-  }
-}
-~~~
-
-The host compares the ready values with the manifest. Missing fields or mismatched values reject the handshake. Include all result fields. On failure, set <code>terminal</code> to null and provide string values for <code>error.code</code> and <code>error.message</code>.
-
-Call <code>flush()</code> after each protocol line. Keep standard output for protocol messages only; write diagnostics to standard error. The host drains standard error but does not display its raw contents. Send heartbeats no more than two seconds apart. The host allows 10 seconds for startup, treats 8 seconds without a heartbeat as a timeout, and rejects protocol lines above 1,000,000 characters.
-
-### Minimal Python entry point
-
-~~~python
-from __future__ import annotations
-
-import json
-import sys
-
-
-def send(message: dict) -> None:
-    sys.stdout.write(
-        json.dumps(message, ensure_ascii=False, separators=(",", ":")) + "\n"
-    )
-    sys.stdout.flush()
-
-
-request = json.loads(sys.stdin.readline())
-request_id = request["request_id"]
-
-send({
-    "type": "ready",
-    "request_id": request_id,
-    "protocol": request["protocol"],
-    "library": request["library"],
-    "version": request["version"],
-    "capabilities": request["capabilities"],
-    "commands": request["commands"],
-})
-send({"type": "active", "request_id": request_id})
-
-try:
-    if request["command"] != "echo":
-        raise ValueError("Unknown command")
-
-    arguments = request["arguments"]
-    text = arguments.get("prefix", "") + arguments["text"]
-    send({
-        "type": "result",
-        "request_id": request_id,
-        "success": True,
-        "terminal": text,
-        "data": {"text": text},
-        "error": None,
-    })
-except Exception:
-    send({
-        "type": "result",
-        "request_id": request_id,
-        "success": False,
-        "terminal": None,
-        "data": None,
-        "error": {
-            "code": "example_error",
-            "message": "The request could not be completed.",
-        },
-    })
-~~~
-
-Keep error messages useful. Do not include credentials, private paths, or personal data. Catch expected errors where possible and return stable error codes.
-
-## 4. Compose OSL libraries
-
-To call another library through the host, declare the <code>compose</code> capability and exact dependency:
-
-~~~json
-{
-  "capabilities": ["commands", "compose"],
-  "dependencies": ["helper@1.0.0"]
-}
-~~~
-
-Send a host-managed <code>call</code> message:
-
-~~~json
-{
-  "type": "call",
-  "request_id": "request-id",
-  "call_id": "nested-1",
-  "library": "helper",
-  "version": "1.0.0",
-  "command": "echo",
-  "arguments": {"text": "Nested call"}
-}
-~~~
-
-The host validates the dependency, loaded version, command, and argument schema. It rejects circular calls and composition deeper than eight levels. Read the corresponding <code>call_result</code> using the same call ID. Do not start an arbitrary process through the host.
-
-## 5. Package and install an OSL
-
-From the folder containing <code>example-osl/</code>, create a ZIP from that directory’s contents:
-
-~~~powershell
-Compress-Archive -Path .\example-osl\* -DestinationPath .\example.zip
-Move-Item .\example.zip .\portable-terminal-platform\osl\example.osl
-~~~
-
-The archive filename and manifest library must match. Use relative paths inside the archive. Avoid machine-specific paths.
-
-Start PTP and try a temporary import:
-
-~~~text
-import example
-help.example
-help.example.echo
-example.echo text["Hello"]
-~~~
-
-For permanent installation, use:
-
-~~~text
-pimport example
-~~~
-
-PTP validates the ZIP, manifest, help metadata, paths, runtime, handshake, and probe result. Before permanent installation it runs a declared command as a probe. The host prefers a command with no required arguments; otherwise it supplies simple type-specific values. The probe can have side effects, so make that command safe and repeatable.
-
-A failed handshake or a result with <code>success: false</code> stops installation and leaves the registry unchanged. A successful version is stored under <code>intern/osl-roots/&lt;library&gt;/&lt;version&gt;/</code> and recorded in <code>intern/installed-osls.json</code>.
-
-## 6. Manage installed versions
-
-Use these local plugin commands:
-
-~~~text
-plugin.list
-plugin.inspect name[example]
-plugin.enable name[example] version[1.0.0]
-plugin.disable name[example]
-plugin.remove name[example] version[1.0.0]
-plugin.upgrade name[example]
-~~~
-
-<code>enable</code> activates an installed version. <code>disable</code> keeps its files and unloads it from the current host session. An enabled active version cannot be removed. <code>upgrade</code> selects the last version name in text sort order, not semantic version order. PTP does not download plugins.
-
-Permanent installs validate and probe in staging before using the platform lock for the final file and registry commit. Plugin registry changes use the same lock. Removal uses a transaction folder. If a removal is interrupted, startup restores the version when the registry still lists it, or completes removal when the registry no longer lists it. Use <code>plugin.enable</code> with an explicit version when version ordering matters.
-
-## 7. Write an OSC script
-
-Declare every library and exact version before commands. The script may use only declared dependencies. Missing libraries may be imported temporarily from <code>osl/</code> and cleaned up after the script.
-
-~~~text
-# serial example
-requires example@1.0.0
-on_error collect
-
-example.echo text[Hello OSC]
-expect.contains value[Hello]
-~~~
-
-Blank lines and lines beginning with <code>#</code> are comments. OSC files must use UTF-8. <code>oscrun</code> accepts only relative paths inside <code>osc/</code>.
-
-Serial checks:
-
-- <code>expect.equals value[text]</code> requires an exact match.
-- <code>expect.contains value[text]</code> checks whether the result includes text.
-- <code>expect.not_empty</code> checks for non-whitespace output.
-- <code>expect.error code[error_code]</code> checks a command error.
-
-A serial check applies to the immediately preceding command. A command error without a following <code>expect.*</code> check stops the script. Failed assertions are reported; the script may continue.
+# Project Xodeon v0.3.1 · Library protocol and script grammar
+
+[Runner guide](https://github.com/XodeonLabsBE/ProjectXodeon/wiki/Runner) · [Terminal reference](PTP-PROJECTDOCUMENTATIE.md) · [Library format](#build-a-protocol-v3-osl) · [Runtime messages](#runtime-messages) · [OSC grammar](#osc-script-grammar)
+
+## Build a protocol v3 OSL
+
+An OSL is a ZIP archive with the extension `.osl`. The host reads the package’s manifest and help, validates the requested command and asks the package’s own runtime to execute it. The host does not implement individual library commands.
+
+### Package layout
+
+Place `manifest.json`, `help.json` and the runtime files at their declared locations inside the archive. The two metadata files must be at the root, with no outer directory. Save them as UTF-8 without a BOM. An executable runtime can implement the protocol directly or receive the declared entry point as its first argument.
+
+`manifest.json` identifies the package and specifies its protocol version, runtime, commands, capabilities and optional dependencies. `help.json` repeats `library`, `version` and `commands`. Each help entry includes a string `description` and the same argument names, types and required flags as the manifest. The host uses this information for `help.<library>` and `help.<library>.<command>`.
+
+### Manifest rules
+
+- `protocol` is the integer `3`. Use a lowercase library name beginning with a letter, followed by lowercase letters, digits, underscores or hyphens. The filename stem must match. Avoid host names such as `help` and `plugin`.
+- `version` is 1–64 characters. Begin with a letter or digit. Later characters may also include `.`, `_`, `+` and `-`. Do not use consecutive dots. Use a new version for an updated permanent installation.
+- `runtime` is a required relative path to an executable in the archive. If supplied, `entrypoint` is a relative path to its first argument. Bundle all supporting runtime files required on Windows x64.
+- `capabilities` is a nonempty array of unique supported values. Use `commands` for ordinary libraries, `parallel` to allow OSC parallel tasks and `compose` to request nested calls.
+- `dependencies` is an optional array of unique exact identifiers in the form `library@version`. Declare nested call targets and ensure those versions are loaded. This field does not fetch files.
+- `commands` is a nonempty object. Each command segment begins with a lowercase letter and continues with lowercase letters, digits or underscores. Dots can separate segments. Argument names follow the same rule without dots.
+- Every command has an `arguments` object, including `{}` for a command without inputs. Each argument has a type of `string`, `integer`, `number` or `boolean` and a Boolean `required` flag. Match the names, types and flags in both files. Help must include a description for every command.
+- Use regular files and relative paths. Avoid absolute paths, traversal components, symlinks, encryption and duplicate or case-conflicting entries. Limits are 2,000 entries, 100 MiB for the archive and 100 MiB for the uncompressed total.
+
+### Installation probes
+
+`pimport` extracts and validates the package in staging, then executes a declared command using a temporary data directory. A failed runtime response prevents registration. Pick a safe, repeatable command. The directory is not a sandbox.
+
+The optional top-level `probe` object contains a `command` string naming a declared command and an optional `arguments` object. Use command-specific argument **strings**. The host applies the normal schema conversions. Without a probe, the host uses the first command with no required arguments. Otherwise it selects the first command and supplies `false` for required booleans and `1` for other required inputs. Set an explicit probe for specialized formats.
+
+### Runtime messages
+
+The executable starts one child process per invocation, with the package root as its working directory. `PROJECTXODEON_FILESYSTEM_DIR` and `PTP_FILESYSTEM_DIR` point to the selected data directory. The child inherits the user’s permissions. Do not put credentials in the package.
+
+Use UTF-8 JSON, one object per line. Flush each protocol message. Keep stdout exclusively for protocol data. The runner consumes stderr separately. Each response must echo the request’s `request_id`.
+
+1. **Request.** Read one object from stdin. It contains `protocol`, `request_id`, `task_id`, `library`, `version`, `command`, typed `arguments`, `commands`, `capabilities`, `composition_depth` and `composition_stack`.
+2. **Ready.** Send `type` equal to `ready` within 10 seconds. Include the protocol, library, version, capabilities and command names matching the manifest.
+3. **Active.** Send at least one `active` message, even for an immediate result. Send further heartbeats at intervals of at most two seconds, including the interval before the final result. The host stops an inactive process after eight seconds without a heartbeat.
+4. **Result.** Send exactly one `result` with `success`, `terminal`, `data` and `error`. Success requires a Boolean true, a text or null terminal value and null error. Failure requires false, null terminal and an error object with string `code` and `message`. Use `data` for structured values or null. The host displays terminal text and checks the success flag separately.
+5. **Exit.** Close stdout and exit with status zero within two seconds. Extra messages, incomplete results and lines over 1,000,000 characters are rejected.
+
+A composing library may send `type` equal to `call` after the handshake. Include the parent request ID, a lowercase `call_id`, the target `library` and exact `version`, `command` and an `arguments` object using terminal-style string inputs. The host checks `compose`, the dependency declaration, the loaded version and the command schema. It rejects cycles and depths above eight. Read the host’s `call_result` from stdin and match its request and call IDs. Use its `success`, `terminal` and `error` fields to decide how to continue.
+
+## OSC script grammar
+
+A script is a sequence of lines in UTF-8 with or without a byte order mark. The runner ignores blank lines and lines beginning with `#` after whitespace is stripped. Save scripts with a `.osc` extension. Use a relative filename inside the configured OSC directory. Subfolders are supported. Absolute paths and parent directory references are invalid.
+
+### Declarations and execution
+
+Put `requires library@version` declarations before commands. Declare every library you call, once, even if it is already loaded. A matching loaded version is reused. Temporary dependencies loaded by the script are released when it ends. The runner reports missing or conflicting versions without downloading anything.
+
+A serial step uses the same `library.command key[value]` grammar as the prompt. The runner checks dependency declarations, command names, arguments, parallel capabilities and task structure before invoking commands. Runtime errors are still possible after those checks.
 
 ### Parallel tasks
 
-Adjacent parallel lines make one batch. End the batch with <code>join</code>. Task IDs must be unique.
+A batch consists of adjacent `parallel id = library.command ...` lines followed by one `join`. Use unique IDs beginning with a lowercase letter, followed by lowercase letters, digits or underscores. Every participating OSL must declare `parallel`. A missing, extra or misplaced `join`, a duplicate ID or a reference to an unknown task stops validation before commands start. Commands and their argument schemas are checked before execution too.
 
-~~~text
-requires example@1.0.0
-on_error collect
-parallel first = example.echo text[First]
-parallel second = example.echo text[Second]
-join
-expect first.equals value[First]
-expect second.contains value[Second]
-~~~
+Place `on_error collect` or `on_error stop` before the tasks. Collect is the default and records batch results. Stop requests cancellation of remaining work after the first task error. A task already running may finish. This setting does not roll back side effects or guarantee that later script steps are skipped.
 
-<code>on_error collect</code> is the default and reports task results and errors. <code>on_error stop</code> attempts to cancel other futures after the first task error. Tasks already running may finish before the executor closes; this does not guarantee immediate cancellation.
+### Assertions
 
-Before execution, PTP checks every dependency, command, argument, and required capability in the script. If any parallel target lacks <code>parallel</code>, PTP rejects the whole script before it starts a serial command or task.
+Use one assertion directly after a serial command. After a batch, use `expect task_id.equals value[...]` or the corresponding assertion with the task’s ID.
 
-After <code>join</code>, task checks use <code>expect task_id.equals</code>, <code>contains</code>, <code>not_empty</code>, or <code>error</code>.
+| Assertion | Checks |
+| --- | --- |
+| `expect.equals value[...]` | The successful terminal result matches exactly, including case and number formatting. |
+| `expect.contains value[...]` | The successful terminal result contains the given substring. |
+| `expect.not_empty` | A successful result contains non-whitespace text. |
+| `expect.error code[...]` | The result reports the given error code. |
 
-## 8. Portable storage and safe packages
-
-Use <code>PTP_FILESYSTEM_DIR</code> to find the project’s portable storage. Do not hardcode a machine-specific location. This variable only passes a path; it is not a sandbox. An OSL can access other files and start processes using the permissions of the account running PTP.
-
-The host rejects unsafe archive paths, duplicate and case-colliding paths, encrypted entries, and unsupported special files. It limits archives to 100 MB and 2,000 entries. These checks protect extraction; they do not prove an OSL program is safe.
-
-## 9. Common errors
-
-- <code>v2_manifest</code>: the package does not use protocol 3; no automatic migration exists.
-- <code>invalid_handshake</code>: the <code>ready</code> message does not match the manifest.
-- <code>invalid_capabilities</code>: the list is empty, unknown, or duplicated.
-- <code>undeclared_dependency</code>: an OSC uses a library without a <code>requires</code> line.
-- <code>dependency_version_mismatch</code>: the loaded version differs from the required version.
-- <code>invalid_osc_path</code>: the script path is absolute or escapes <code>osc/</code>.
-- <code>pimport_probe_failed</code>: the probe returned failure; installation did not proceed.
-- <code>startup_timeout</code> or <code>heartbeat_timeout</code>: the OSL exceeded host time limits.
-
-## 10. Author checklist
-
-- Manifest uses protocol 3 and a safe version.
-- Archive filename matches the library name.
-- Runtime exists inside the archive; the optional entrypoint exists if declared.
-- Capabilities and dependencies are valid and unique.
-- Help metadata matches the manifest.
-- Ready message matches the manifest.
-- Standard output contains JSON protocol lines only.
-- Each request sends heartbeats and one final result.
-- Error results use <code>success: false</code> and a stable error code.
-- Probe command is safe to run.
-- OSC dependencies and versions are exact.
-- Parallel batches use unique task IDs and end with <code>join</code>.
-- No machine-specific paths, credentials, or personal data are included.
-- OSL and OSC files are placed in the correct folders.
-
-For project architecture, current folder status, and historical test notes, see the [complete PTP project documentation](PTP-PROJECTDOCUMENTATIE.md).
+An unhandled serial command error stops the script. A failed assertion contributes to the final summary. Use `expect.error` to check for a deliberate error. This decision uses the OSL result status. Ordinary text beginning with `ERROR` can still pass a text assertion.
