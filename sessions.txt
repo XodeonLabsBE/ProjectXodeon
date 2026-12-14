@@ -1,0 +1,26 @@
+Project Xodeon v0.3.1 | Windows x64 | echo.osl
+ProjectXodeon> plugin.available
+OSL archives (1): echo
+ProjectXodeon> import echo
+Loaded echo v1.0.0 for this session.
+ProjectXodeon> echo.echo text["Hello"]
+[OSL heartbeat received]
+Hello
+
+Project Xodeon v0.3.1 | Windows x64 | math.osl
+ProjectXodeon> plugin.available
+OSL archives (1): math
+ProjectXodeon> import math
+Loaded math v1.0.0 for this session.
+ProjectXodeon> math.add left[20] right[22]
+[OSL heartbeat received]
+42.0
+
+Project Xodeon v0.3.1 | Windows x64 | text.osl
+ProjectXodeon> plugin.available
+OSL archives (1): text
+ProjectXodeon> import text
+Loaded text v1.0.0 for this session.
+ProjectXodeon> text.upper text["Project Xodeon"]
+[OSL heartbeat received]
+PROJECT XODEON
