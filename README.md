@@ -22,6 +22,8 @@ The last command prints **Hello from Project Xodeon**. Type `help.echo` to see t
 
 ## Included libraries
 
+The table describes this Windows download. The terminal reads the configured OSL directory on every `osl.list`. Loading a package reads its own manifest and help, and commands run in that package’s runtime. Adding another compatible OSL requires no change to the terminal.
+
 See the [OSL command examples](https://github.com/XodeonLabsBE/ProjectXodeon/wiki/OSL-libraries) or [write an OSC script](https://github.com/XodeonLabsBE/ProjectXodeon/wiki/OSC-scripts) to combine several commands.
 
 | OSL | What it does |

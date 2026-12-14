@@ -84,7 +84,7 @@ Argument schemas support <code>string</code>, <code>integer</code>, <code>number
 
 <code>import echo</code> extracts the archive into a session directory. The import is temporary and is cleaned up when the terminal closes.
 
-<code>pimport echo</code> validates and extracts the archive into staging. It then invokes a declared command as a probe. The host prefers a command with no required arguments; otherwise it supplies simple type-specific probe values. A probe command can have side effects, so OSL authors should make the probe safe to run.
+`pimport` validates and extracts the archive into staging. It invokes the command specified by the optional manifest `probe` object. Without one it prefers a command with no required arguments, then falls back to the first declared command with type-based inputs. The host applies the same rules to every library. See the [maker guide](OSL-OSC-MAKER-GUIDE.md) for the probe format and side effects.
 
 Only after a successful probe does ProjectXodeon place the version under <code>intern/osl-roots/</code> and update the registry. If the handshake or probe fails, the host does not install the staged files or update the registry. A <code>success: false</code> result is a failed probe. V2 packages are rejected with a migration error; there is no automatic conversion.
 

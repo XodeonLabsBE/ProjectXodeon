@@ -293,7 +293,11 @@ pimport example
 
 To run OSC scripts, put them in the sibling <code>osc/</code> folder or change <code>path_OSC</code>. The sibling <code>filesystem/</code> folder is passed to OSL processes through <code>PROJECTXODEON_FILESYSTEM_DIR</code> (and the compatibility alias <code>PTP_FILESYSTEM_DIR</code>), or change <code>path_filesystem</code> to use another data folder. Path overrides are saved in <code>paths.json</code> beside the EXE.
 
-ProjectXodeon validates the ZIP, manifest, help metadata, paths, runtime, handshake, and probe result. Before permanent installation it runs a declared command as a probe. The host prefers a command with no required arguments; otherwise it supplies simple type-specific values. The probe can have side effects, so make that command safe and repeatable.
+ProjectXodeon validates the ZIP, manifest, help metadata, paths, runtime, handshake and probe result. Permanent installation runs a real command. Choose a safe, repeatable command without external side effects.
+
+An optional top-level `probe` object in `manifest.json` can select an existing `command` and provide an `arguments` object. Supply values as strings, just as you would at the terminal. The host validates them against that command’s argument schema. Invalid input or an unsuccessful runtime response stops installation.
+
+Without a probe definition, the host prefers the first command with no required arguments. Otherwise it calls the first declared command with `false` for required booleans and `1` for other required types, converted through the usual argument parser. Specify a probe if your command needs a particular input format.
 
 A failed handshake or a result with <code>success: false</code> stops installation and leaves the registry unchanged. A successful version is stored under <code>intern/osl-roots/&lt;library&gt;/&lt;version&gt;/</code> and recorded in <code>intern/installed-osls.json</code>.
 
