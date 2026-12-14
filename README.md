@@ -1,5 +1,9 @@
 # Project Xodeon
 
+**[Download v0.3.1 for Windows x64](https://github.com/XodeonLabsBE/ProjectXodeon/raw/refs/heads/main/ProjectXodeon_V0.3.1.zip)** · 9.8 MB
+
+Use this ZIP for an empty `osl/`, `osc/` and `filesystem/`. The unpacked project directory on GitHub contains optional libraries and an example script.
+
 Project Xodeon is a portable terminal for Windows 10 and 11 x64. The Windows ZIP contains the English terminal, documentation and three empty folders. No libraries, scripts, tests or saved settings are included.
 
 [![Download Project Xodeon for Windows](windows-button.png)](https://github.com/XodeonLabsBE/ProjectXodeon/releases/latest/download/ProjectXodeon-Windows-x64.zip)
