@@ -1,6 +1,6 @@
 # Project Xodeon
 
-**[Download v0.3.1 for Windows x64](https://github.com/XodeonLabsBE/ProjectXodeon/raw/refs/heads/main/ProjectXodeon_V0.3.1.zip)** · 9.8 MB
+**[Download v0.3.1 for Windows x64](https://github.com/XodeonLabsBE/ProjectXodeon/raw/refs/heads/main/ProjectXodeon_V0.3.1.zip)** · 9.8 MB · [Browse the extracted folder](Project%20Xodeon%20v0.3.1/)
 
 Project Xodeon is a portable terminal for Windows 10 and 11 x64. The Windows ZIP contains the English terminal, documentation and three empty folders. No libraries, scripts, tests or saved settings are included.
 
@@ -9,6 +9,8 @@ Project Xodeon is a portable terminal for Windows 10 and 11 x64. The Windows ZIP
 [Download the Windows ZIP](https://github.com/XodeonLabsBE/ProjectXodeon/releases/latest/download/ProjectXodeon-Windows-x64.zip) · [Release notes](https://github.com/XodeonLabsBE/ProjectXodeon/releases/latest) · [Website](https://project.xodeonlabs.be/) · [Wiki](https://github.com/XodeonLabsBE/ProjectXodeon/wiki) · [Quick start](docs/fast_start.md) · [Command reference](docs/README/PROJECTXODEON-DOCUMENTATIE.md)
 
 ## First launch
+
+Some Git clients omit empty directories on checkout. If you use the extracted folder from Git, make sure `osl`, `osc` and `filesystem` exist beside the EXE. The Windows ZIP preserves all three.
 
 Extract **Project Xodeon v0.3.1** into a new writable folder and open **ProjectXodeon.exe**. Type `help` for built-in commands and `path` to see the selected folders. An empty `plugin.available` is expected on first launch.
 
