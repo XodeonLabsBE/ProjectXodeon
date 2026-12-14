@@ -8,7 +8,7 @@ Project Xodeon is a portable terminal for Windows 10 and 11 x64. The Windows ZIP
 
 ## First launch
 
-Extract **Project Xodeon v0.3.1** into a new writable folder and open **ProjectXodeon.exe**. Type `help` for built-in commands and `path` to see the selected folders. An empty `osl.list` is expected on first launch.
+Extract **Project Xodeon v0.3.1** into a new writable folder and open **ProjectXodeon.exe**. Type `help` for built-in commands and `path` to see the selected folders. An empty `plugin.available` is expected on first launch.
 
 | Folder | What to add |
 | --- | --- |
@@ -16,7 +16,7 @@ Extract **Project Xodeon v0.3.1** into a new writable folder and open **ProjectX
 | `osc/` | Your OSC scripts |
 | `filesystem/` | Data used by your libraries |
 
-You can [download optional libraries](https://github.com/XodeonLabsBE/ProjectXodeon/tree/main/ProjectXodeon/ProjectXodeon/osl) separately. Save an archive in `osl/`, run `osl.list` and use `import <name>` without the file extension. Only load packages you trust.
+You can [download optional libraries](https://github.com/XodeonLabsBE/ProjectXodeon/tree/main/ProjectXodeon/ProjectXodeon/osl) separately. Save an archive in `osl/`, run `plugin.available` and use `import <name>` without the file extension. Only load packages you trust.
 
 ## Optional libraries
 
@@ -35,7 +35,7 @@ See the [OSL command examples](https://github.com/XodeonLabsBE/ProjectXodeon/wik
 | `time` | Get UTC time and Unix timestamps |
 | `validate` | Check text and numeric input |
 
-`osl.list` shows archives in the selected folder. `import math` loads a library for this session. Use `pimport math` in a fresh session to install it permanently. `plugin.list` lists permanent installations and can be empty on first launch.
+`plugin.available` shows archives in the selected folder. `import math` loads a library for this session. Use `pimport math` in a fresh session to install it permanently. `plugin.list` lists permanent installations and can be empty on first launch.
 
 If the list is empty, type `path` to check the selected folder. A saved path overrides the local `osl` folder. See [folder settings](ProjectXodeon/ProjectXodeon/fast_start.md#folder-settings).
 

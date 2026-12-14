@@ -5,4 +5,4 @@ requires text@1.0.0
 
 echo.echo text["Welcome to ProjectXodeon!"]
 math.add left[20] right[22]
-text.upper text["Explore your libraries with osl.list"]
+text.upper text["Explore your libraries with plugin.available"]

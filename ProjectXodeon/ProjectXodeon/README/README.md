@@ -39,7 +39,7 @@ When the EXE starts, it automatically uses sibling <code>filesystem/</code>, <co
 
 ## Start
 
-Open <code>ProjectXodeon.exe</code> in the extracted folder. Type <code>help</code> in the terminal. Type <code>exit</code> or <code>quit</code> to close it.
+Open <code>ProjectXodeon.exe</code> in the extracted folder. Type <code>help</code> in the terminal. Type <code>exit</code> to close it.
 
 For the short setup instructions, see [Quick start](../fast_start.md).
 
@@ -47,7 +47,7 @@ For the short setup instructions, see [Quick start](../fast_start.md).
 
 Library and script examples require the corresponding files, supplied separately.
 
-- <code>osl.list</code> lists available OSL archives in the selected folder.
+- <code>plugin.available</code> lists available OSL archives in the selected folder.
 
 - <code>import echo</code> loads <code>echo.osl</code> from the configured OSL folder for the current session.
 - <code>pimport text</code> probes and permanently installs the library from the configured OSL folder.

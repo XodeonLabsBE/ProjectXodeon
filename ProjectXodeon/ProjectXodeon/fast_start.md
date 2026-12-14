@@ -2,7 +2,7 @@
 
 The Windows ZIP contains the English terminal, documentation and three empty folders. No libraries, scripts, tests or saved settings are included.
 
-Extract **Project Xodeon v0.3.1** into a new writable folder and open **ProjectXodeon.exe**. Type `help` for built-in commands and `path` to see the selected folders. An empty `osl.list` is expected on first launch.
+Extract **Project Xodeon v0.3.1** into a new writable folder and open **ProjectXodeon.exe**. Type `help` for built-in commands and `path` to see the selected folders. An empty `plugin.available` is expected on first launch.
 
 | Folder | What to add |
 | --- | --- |
@@ -10,7 +10,7 @@ Extract **Project Xodeon v0.3.1** into a new writable folder and open **ProjectX
 | `osc/` | Your OSC scripts |
 | `filesystem/` | Data used by your libraries |
 
-You can [download optional libraries](https://github.com/XodeonLabsBE/ProjectXodeon/tree/main/ProjectXodeon/ProjectXodeon/osl) separately. Save an archive in `osl/`, run `osl.list` and use `import <name>` without the file extension. Only load packages you trust.
+You can [download optional libraries](https://github.com/XodeonLabsBE/ProjectXodeon/tree/main/ProjectXodeon/ProjectXodeon/osl) separately. Save an archive in `osl/`, run `plugin.available` and use `import <name>` without the file extension. Only load packages you trust.
 
 ## Folder settings
 

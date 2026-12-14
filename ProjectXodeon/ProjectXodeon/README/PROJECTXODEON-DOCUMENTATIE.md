@@ -37,12 +37,12 @@ When frozen, ProjectXodeon uses the executable's containing folder as its applic
 
 ## 3. Start and use ProjectXodeon
 
-Start the extracted <code>ProjectXodeon.exe</code>. The initial library list is empty. Library and script examples require the corresponding files, supplied separately. Type <code>exit</code> or <code>quit</code> to close the terminal. The host also closes when it receives end-of-input.
+Start the extracted <code>ProjectXodeon.exe</code>. The initial library list is empty. Library and script examples require the corresponding files, supplied separately. Type <code>exit</code> to close the terminal. The host also closes when it receives end-of-input.
 
 | Command | Action |
 |---|---|
 | <code>help</code> | Show terminal commands, available archives and loaded libraries. |
-| <code>osl.list</code> | List importable archive names in the configured OSL folder without loading them. |
+| <code>plugin.available</code> | List importable archive names in the configured OSL folder without loading them. |
 | <code>help echo</code> or <code>help.echo</code> | Show commands from a loaded library. |
 | <code>help echo.echo</code> or <code>help.echo.echo</code> | Show one command and its argument schema. |
 | <code>import echo</code> | Load <code>echo.osl</code> from the configured OSL folder for this session only. |
