@@ -10,7 +10,7 @@ Extract **Project Xodeon v0.3.1** into a new writable folder and open **ProjectX
 | `osc/` | Your OSC scripts |
 | `filesystem/` | Data used by your libraries |
 
-You can [download optional libraries](https://github.com/XodeonLabsBE/ProjectXodeon/tree/main/ProjectXodeon/ProjectXodeon/osl) separately. Save an archive in `osl/`, run `plugin.available` and use `import <name>` without the file extension. Only load packages you trust.
+You can [download optional libraries](https://github.com/XodeonLabsBE/ProjectXodeon/tree/main/default%20osl%27s) separately. Save an archive in `osl/`, run `plugin.available` and use `import <name>` without the file extension. Only load packages you trust.
 
 ## Folder settings
 
