@@ -1,49 +1,50 @@
-# ProjectXodeon Fast Start
+# Project Xodeon quick start
 
-## 1. Prepare the folders
+Extract the entire Windows ZIP, open the extracted folder and double-click **ProjectXodeon.exe**. The first screen lists the available OSL libraries. Keep the executable and these folders together.
 
-For a packaged release, keep the executable and its three data folders together:
-
-~~~text
+```text
 ProjectXodeon/
 ├── ProjectXodeon.exe
 ├── filesystem/
 ├── osc/
-└── osl/
-~~~
+│   └── welcome.osc
+├── osl/                  10 library archives
+├── README/
+└── fast_start.md
+```
 
-Include the folders even if they are empty. ProjectXodeon selects these sibling folders automatically when they exist. They remain outside the EXE.
+## Try a library
 
-## 2. Start ProjectXodeon
+At the prompt, type one command per line.
 
-- **Packaged release:** double-click <code>ProjectXodeon.exe</code>.
-- **Source checkout:** from the source root, run <code>python intern/hoofdprogramma.py</code>.
+```text
+osl.list
+import math
+help.math.add
+math.add left[20] right[22]
+```
 
-## 3. Check and configure paths
+The sum is 42. To run a script that uses several included libraries, type `oscrun welcome`. Type `help` for terminal commands and `exit` to close the terminal.
 
-At the <code>ProjectXodeon&gt;</code> prompt, run:
+## Choose how to load a library
 
-~~~text
-help
-path
-~~~
+- `osl.list` lists the archives you can import. Listing a file does not run it.
+- `import echo` loads the echo library until you exit. Try `echo.echo text["Hello"]`.
+- `pimport text` installs the text library for future sessions. Use it before importing the same version temporarily.
+- `plugin.list` shows permanent installations. An empty list is normal on first launch.
 
-To select other folders, enter their full paths:
+## Folder settings
 
-~~~text
-path path_OSL path["C:\\OSL"]
-path path_OSC path["C:\\OSC"]
-path path_filesystem path["C:\\ProjectXodeon data"]
-~~~
+Type `path` to see the current folders. A saved setting in `paths.json` takes precedence over a folder next to the executable. If the OSL list is empty, set the path to the folder containing the extracted `.osl` files. Replace the example paths with your own.
 
-The selected folders can be anywhere on the computer; missing folders are created. Changes are saved in <code>paths.json</code> beside the app and restored next time. Use <code>path path_OSL path[]</code> (or the other path names) to clear a selection. If a needed path is unset, the terminal reports <code>path_not_configured</code>.
+```text
+path path_OSL path["C:/ProjectXodeon/osl"]
+path path_OSC path["C:/ProjectXodeon/osc"]
+path path_filesystem path["C:/ProjectXodeon/filesystem"]
+```
 
-## 4. Run libraries and scripts
+The app creates missing directories. Using `path path_OSL path[]` disables the OSL path until you set it again.
 
-- Put OSL archives (for example, <code>example.osl</code>) in the selected OSL folder, then run <code>import example</code> for this session or <code>pimport example</code> to install it permanently.
-- Put OSC scripts (for example, <code>checks/basic.osc</code>) in the selected OSC folder, then run <code>oscrun checks/basic</code>.
-- Run <code>help</code> to see available commands; use <code>exit</code> to close the terminal.
+OSLs contain executable code. Only load packages you trust.
 
-**Trust only OSL packages you trust.** OSLs are executable programs; ProjectXodeon does not sandbox them.
-
-For full command details and limitations, see the [README](README.md) and [complete project documentation](PROJECTXODEON-DOCUMENTATIE.md).
+[Overview](README/README.md) · [Project documentation](README/PROJECTXODEON-DOCUMENTATIE.md) · [Maker guide](README/OSL-OSC-MAKER-GUIDE.md)

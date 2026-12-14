@@ -1,40 +1,44 @@
 # Project Xodeon
 
-A portable terminal for Windows. No installation required — just download and run.
+Project Xodeon is a portable terminal for Windows 10 and 11 (x64). The Windows download includes the English terminal, ten OSL libraries with their runtimes, a sample OSC script and the guides. No separate Python installation is needed.
 
-## <a href="https://github.com/xodeonlabs/ProjectXodeon/releases">Download</a>
+[![Download Project Xodeon for Windows](windows-button.png)](https://github.com/XodeonLabsBE/ProjectXodeon/releases/latest/download/ProjectXodeon-Windows-x64.zip)
 
-[![Download for Windows](windows-button.png)](https://github.com/xodeonlabs/ProjectXodeon/releases)
+[Download the Windows ZIP](https://github.com/XodeonLabsBE/ProjectXodeon/releases/latest/download/ProjectXodeon-Windows-x64.zip) · [Release notes](https://github.com/XodeonLabsBE/ProjectXodeon/releases/latest) · [Wiki](https://github.com/XodeonLabsBE/ProjectXodeon/wiki) · [Quick start](ProjectXodeon/ProjectXodeon/fast_start.md) · [Command reference](ProjectXodeon/ProjectXodeon/README/PROJECTXODEON-DOCUMENTATIE.md)
 
-Click the button above to visit the official Releases page and download the latest version.
+The English interface and all ten OSLs ship together starting with **v0.3.1**. If you have the older runner, extract the new package into a fresh folder.
 
-## Features
+## Run your first command
 
-- **Portable** – Run it from any folder or USB drive.
-- **Lightweight** – Designed to be simple and easy to use.
-- **No installation** – No traditional setup required.
-- **Easy to use** – Download, launch and get started.
+Extract the entire ZIP into a writable folder and open `ProjectXodeon.exe`. Keep `osl`, `osc` and `filesystem` next to it. Enter each line at the `ProjectXodeon>` prompt.
 
-## Requirements
+```text
+osl.list
+import echo
+echo.echo text["Hello from Project Xodeon"]
+```
 
-- Windows 10 or later.
+The last command prints **Hello from Project Xodeon**. Type `help.echo` to see the loaded commands or `oscrun welcome` to run the included example.
 
-## Installation
+## Included libraries
 
-1. Click the Download for Windows button.
-2. Open the latest release.
-3. Download the available application file.
-4. Extract it if necessary.
-5. Launch Project Xodeon.
+| OSL | What it does |
+| --- | --- |
+| `collections` | Split and join delimited text |
+| `convert` | Convert temperatures and distances |
+| `echo` | Return text with an optional prefix |
+| `json` | Format and compact JSON |
+| `math` | Calculate with numbers and constants |
+| `random` | Pick an integer in a range |
+| `system` | Show operating system and runtime information |
+| `text` | Trim, reverse, count and change the case of text |
+| `time` | Get UTC time and Unix timestamps |
+| `validate` | Check text and numeric input |
 
-## Support
+`osl.list` shows archives in the selected folder. `import math` loads a library for this session. Use `pimport math` in a fresh session to install it permanently. `plugin.list` lists permanent installations and can be empty on first launch.
 
-Found a bug or have a suggestion? Open an issue in this repository.
+If the list is empty, type `path` to check the selected folder. A saved path overrides the bundled `osl` folder. See [folder settings](ProjectXodeon/ProjectXodeon/fast_start.md#folder-settings).
 
-## License
+For an existing installation, [download individual OSLs](ProjectXodeon/ProjectXodeon/osl) and place them in your configured OSL folder.
 
-See the repository for license information.
-
----
-
-**Project Xodeon** — Portable. Simple. Ready to go.
+[OSL and OSC maker guide](ProjectXodeon/ProjectXodeon/README/OSL-OSC-MAKER-GUIDE.md) · [Report an issue](https://github.com/XodeonLabsBE/ProjectXodeon/issues)

@@ -21,14 +21,14 @@ The host is a self-contained Python entry point at <code>intern/hoofdprogramma.p
 | <code>intern/.registry.lock</code> | Temporary lock used while updating the registry. |
 | <code>paths.json</code> | Created as needed to save OSL, OSC, and filesystem path overrides beside the app. |
 
-A release ZIP is intended to place the executable beside the three external data folders:
+Extract the Windows ZIP to keep the executable and its data folders together.
 
 ~~~text
 ProjectXodeon/
 ├── ProjectXodeon.exe
 ├── filesystem/
-├── osc/
-├── osl/
+├── osc/                         # includes welcome.osc
+├── osl/                         # includes ten OSL archives
 └── paths.json                    # created when path overrides are saved
 ~~~
 
@@ -36,17 +36,18 @@ When frozen, ProjectXodeon uses the executable's containing folder as its applic
 
 ## 3. Start and use ProjectXodeon
 
-For a source checkout, run <code>python intern/hoofdprogramma.py</code> from the project source root. For the packaged version, double-click the executable in the ZIP's top-level folder. Type <code>exit</code> or <code>quit</code> to close the terminal. The host also closes when it receives end-of-input.
+Start the extracted <code>ProjectXodeon.exe</code>. The English welcome message lists available libraries. Type <code>exit</code> or <code>quit</code> to close the terminal. The host also closes when it receives end-of-input.
 
 | Command | Action |
 |---|---|
-| <code>help</code> | Show terminal commands and loaded libraries. |
-| <code>help example</code> or <code>help.example</code> | Show commands from a loaded library. |
-| <code>help example.echo</code> or <code>help.example.echo</code> | Show one command and its argument schema. |
-| <code>import example</code> | Load <code>example.osl</code> from the configured OSL folder for this session only. |
-| <code>pimport example</code> | Validate, probe, and permanently install <code>example.osl</code> from the configured OSL folder. |
-| <code>example.echo text[hello]</code> | Run a command from a loaded library. |
-| <code>oscrun checks/basic</code> | Run <code>checks/basic.osc</code> from the configured OSC folder; the extension is optional. |
+| <code>help</code> | Show terminal commands, available archives and loaded libraries. |
+| <code>osl.list</code> | List importable archive names in the configured OSL folder without loading them. |
+| <code>help echo</code> or <code>help.echo</code> | Show commands from a loaded library. |
+| <code>help echo.echo</code> or <code>help.echo.echo</code> | Show one command and its argument schema. |
+| <code>import echo</code> | Load <code>echo.osl</code> from the configured OSL folder for this session only. |
+| <code>pimport echo</code> | Validate, probe, and permanently install <code>echo.osl</code> from the configured OSL folder. |
+| <code>echo.echo text[hello]</code> | Run a command from a loaded library. |
+| <code>oscrun welcome</code> | Run the included <code>welcome.osc</code> script from the configured OSC folder. |
 | <code>path path_OSL path["C:\\OSL"]</code> | Use another folder for OSL archives. |
 | <code>path path_OSC path["C:\\OSC"]</code> | Use another folder for OSC scripts. |
 | <code>path path_filesystem path["C:\\ProjectXodeon data"]</code> | Change the folder passed to OSLs as <code>PROJECTXODEON_FILESYSTEM_DIR</code>. |
@@ -54,13 +55,13 @@ For a source checkout, run <code>python intern/hoofdprogramma.py</code> from the
 | <code>plugin.list</code> | List permanent plugin installations. |
 | <code>exit</code> | Close ProjectXodeon and remove this session's temporary directory. |
 
-Arguments use <code>name[value]</code> syntax. Separate arguments with spaces. Use double quotes for values containing spaces or a closing bracket, for example <code>example.echo text["hello world"]</code>. Inside quoted values, <code>\n</code>, <code>\r</code>, and <code>\t</code> are recognized escapes. Argument names use lowercase letters, digits, and underscores. The host checks required and unknown arguments, then converts values to <code>string</code>, <code>integer</code>, <code>number</code>, or <code>boolean</code> according to the manifest.
+Arguments use <code>name[value]</code> syntax. Separate arguments with spaces. Use double quotes for values containing spaces or a closing bracket, for example <code>echo.echo text["hello world"]</code>. Inside quoted values, <code>\n</code>, <code>\r</code>, and <code>\t</code> are recognized escapes. Argument names use lowercase letters, digits, and underscores. The host checks required and unknown arguments, then converts values to <code>string</code>, <code>integer</code>, <code>number</code>, or <code>boolean</code> according to the manifest.
 
 The three <code>path</code> commands accept absolute or current-working-directory-relative paths anywhere on the computer. Relative paths are resolved from the current working directory. A missing folder is created. For Windows paths, use doubled backslashes inside the quoted argument (or use forward slashes). Resolved overrides are saved in <code>paths.json</code> beside the app and restored on the next run. The executable itself is not modified. Use <code>path path_OSL path[]</code>, <code>path path_OSC path[]</code>, or <code>path path_filesystem path[]</code> to clear a selection; this disables that path, including any sibling-folder default. A command that needs an unset path reports <code>path_not_configured</code> and shows the command to configure it.
 
 ## 4. OSL package format
 
-An OSL is a ZIP archive with the <code>.osl</code> extension. Its filename sets the expected library name: <code>example.osl</code> in the configured OSL folder must declare <code>"library": "example"</code>.
+An OSL is a ZIP archive with the <code>.osl</code> extension. Its filename sets the expected library name: <code>echo.osl</code> in the configured OSL folder must declare <code>"library": "echo"</code>.
 
 The archive contains <code>manifest.json</code>, <code>help.json</code>, the runtime named by the manifest, and any required program files. <code>entrypoint</code> is optional; when present, it points to a file inside the archive.
 
@@ -81,9 +82,9 @@ Argument schemas support <code>string</code>, <code>integer</code>, <code>number
 
 ### Import and installation
 
-<code>import example</code> extracts the archive into a session directory. The import is temporary and is cleaned up when the terminal closes.
+<code>import echo</code> extracts the archive into a session directory. The import is temporary and is cleaned up when the terminal closes.
 
-<code>pimport example</code> validates and extracts the archive into staging. It then invokes a declared command as a probe. The host prefers a command with no required arguments; otherwise it supplies simple type-specific probe values. A probe command can have side effects, so OSL authors should make the probe safe to run.
+<code>pimport echo</code> validates and extracts the archive into staging. It then invokes a declared command as a probe. The host prefers a command with no required arguments; otherwise it supplies simple type-specific probe values. A probe command can have side effects, so OSL authors should make the probe safe to run.
 
 Only after a successful probe does ProjectXodeon place the version under <code>intern/osl-roots/</code> and update the registry. If the handshake or probe fails, the host does not install the staged files or update the registry. A <code>success: false</code> result is a failed probe. V2 packages are rejected with a migration error; there is no automatic conversion.
 
@@ -101,7 +102,7 @@ The OSL writes JSON lines to standard output in this order:
 
 The host compares the <code>ready</code> message with the manifest. Missing fields or mismatched values reject the handshake. Standard output is reserved for protocol messages; diagnostic output belongs on standard error. The host drains OSL standard error but does not print its raw contents. Unexpected internal errors also hide exception details, which may contain local paths.
 
-A result has <code>success</code>, <code>terminal</code>, <code>data</code>, and <code>error</code> fields. On success, <code>error</code> must be null and <code>terminal</code> is text or null. On failure, <code>terminal</code> must be null and <code>error</code> must contain a string <code>code</code> and <code>message</code>. The host presents command failures as <code>FOUT [code]: message</code> and keeps the terminal open.
+A result has <code>success</code>, <code>terminal</code>, <code>data</code>, and <code>error</code> fields. On success, <code>error</code> must be null and <code>terminal</code> is text or null. On failure, <code>terminal</code> must be null and <code>error</code> must contain a string <code>code</code> and <code>message</code>. The host presents command failures as <code>ERROR [code]: message</code> and keeps the terminal open.
 
 The host enforces these limits:
 
@@ -128,14 +129,14 @@ Blank lines and lines beginning with <code>#</code> are ignored. Put all <code>r
 Example:
 
 ~~~text
-requires example@1.0.0
+requires echo@1.0.0
 on_error collect
 
-example.echo text[hello]
+echo.echo text[hello]
 expect.contains value[hello]
 
-parallel first = example.echo text[one]
-parallel second = example.echo text[two]
+parallel first = echo.echo text[one]
+parallel second = echo.echo text[two]
 join
 expect first.equals value[one]
 expect second.equals value[two]
@@ -164,11 +165,11 @@ Available commands:
 
 ~~~text
 plugin.list
-plugin.inspect name[example]
-plugin.enable name[example] version[1.0.0]
-plugin.disable name[example]
-plugin.remove name[example] version[1.0.0]
-plugin.upgrade name[example]
+plugin.inspect name[echo]
+plugin.enable name[echo] version[1.0.0]
+plugin.disable name[echo]
+plugin.remove name[echo] version[1.0.0]
+plugin.upgrade name[echo]
 ~~~
 
 <code>enable</code> activates an installed version. <code>disable</code> removes the library from the current host session and preserves its files. <code>remove</code> deletes a version; an enabled active version cannot be removed. Permanent installs use the platform lock for their final file and registry commit. Plugin registry changes use the same lock. Removal first moves the version into a transaction folder, then atomically updates the registry. If the registry update fails, ProjectXodeon restores the version. <code>pimport</code> validates and probes in staging before it commits the files and registry entry.
