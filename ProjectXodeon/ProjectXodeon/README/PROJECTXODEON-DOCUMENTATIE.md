@@ -24,19 +24,20 @@ The host is a self-contained Python entry point at <code>intern/hoofdprogramma.p
 Extract the Windows ZIP to keep the executable and its data folders together.
 
 ~~~text
-ProjectXodeon/
+Project Xodeon v0.3.1/
 ├── ProjectXodeon.exe
 ├── filesystem/
-├── osc/                         # includes welcome.osc
-├── osl/                         # includes ten OSL archives
-└── paths.json                    # created when path overrides are saved
+├── osc/
+├── osl/
+├── fast_start.md
+└── README/
 ~~~
 
 When frozen, ProjectXodeon uses the executable's containing folder as its application-data root and automatically selects sibling <code>filesystem/</code>, <code>osc/</code>, and <code>osl/</code> folders if present. Include these folders in the ZIP even when empty. A missing sibling folder without a saved override remains unconfigured, and commands that need it report <code>path_not_configured</code>. The <code>path</code> command can select another folder; overrides persist in <code>paths.json</code> beside the executable and do not modify it. The executable's directory must be writable so ProjectXodeon can save that file and create its <code>intern/</code> registry, installed-library, and temporary-session data.
 
 ## 3. Start and use ProjectXodeon
 
-Start the extracted <code>ProjectXodeon.exe</code>. The English welcome message lists available libraries. Type <code>exit</code> or <code>quit</code> to close the terminal. The host also closes when it receives end-of-input.
+Start the extracted <code>ProjectXodeon.exe</code>. The initial library list is empty. Library and script examples require the corresponding files, supplied separately. Type <code>exit</code> or <code>quit</code> to close the terminal. The host also closes when it receives end-of-input.
 
 | Command | Action |
 |---|---|
@@ -47,7 +48,7 @@ Start the extracted <code>ProjectXodeon.exe</code>. The English welcome message 
 | <code>import echo</code> | Load <code>echo.osl</code> from the configured OSL folder for this session only. |
 | <code>pimport echo</code> | Validate, probe, and permanently install <code>echo.osl</code> from the configured OSL folder. |
 | <code>echo.echo text[hello]</code> | Run a command from a loaded library. |
-| <code>oscrun welcome</code> | Run the included <code>welcome.osc</code> script from the configured OSC folder. |
+| <code>oscrun welcome</code> | Run a user-supplied <code>welcome.osc</code> script from the configured OSC folder. |
 | <code>path path_OSL path["C:\\OSL"]</code> | Use another folder for OSL archives. |
 | <code>path path_OSC path["C:\\OSC"]</code> | Use another folder for OSC scripts. |
 | <code>path path_filesystem path["C:\\ProjectXodeon data"]</code> | Change the folder passed to OSLs as <code>PROJECTXODEON_FILESYSTEM_DIR</code>. |

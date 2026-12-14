@@ -1,37 +1,16 @@
-# Project Xodeon quick start
+# Project Xodeon v0.3.1
 
-Extract the entire Windows ZIP, open the extracted folder and double-click **ProjectXodeon.exe**. The first screen lists the available OSL libraries. Keep the executable and these folders together.
+The Windows ZIP contains the English terminal, documentation and three empty folders. No libraries, scripts, tests or saved settings are included.
 
-```text
-ProjectXodeon/
-├── ProjectXodeon.exe
-├── filesystem/
-├── osc/
-│   └── welcome.osc
-├── osl/                  10 library archives
-├── README/
-└── fast_start.md
-```
+Extract **Project Xodeon v0.3.1** into a new writable folder and open **ProjectXodeon.exe**. Type `help` for built-in commands and `path` to see the selected folders. An empty `osl.list` is expected on first launch.
 
-## Try a library
+| Folder | What to add |
+| --- | --- |
+| `osl/` | Trusted OSL library archives |
+| `osc/` | Your OSC scripts |
+| `filesystem/` | Data used by your libraries |
 
-At the prompt, type one command per line.
-
-```text
-osl.list
-import math
-help.math.add
-math.add left[20] right[22]
-```
-
-The sum is 42. To run a script that uses several included libraries, type `oscrun welcome`. Type `help` for terminal commands and `exit` to close the terminal.
-
-## Choose how to load a library
-
-- `osl.list` lists the archives you can import. Listing a file does not run it.
-- `import echo` loads the echo library until you exit. Try `echo.echo text["Hello"]`.
-- `pimport text` installs the text library for future sessions. Use it before importing the same version temporarily.
-- `plugin.list` shows permanent installations. An empty list is normal on first launch.
+You can [download optional libraries](https://github.com/XodeonLabsBE/ProjectXodeon/tree/main/ProjectXodeon/ProjectXodeon/osl) separately. Save an archive in `osl/`, run `osl.list` and use `import <name>` without the file extension. Only load packages you trust.
 
 ## Folder settings
 

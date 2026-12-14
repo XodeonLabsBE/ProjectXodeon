@@ -6,15 +6,16 @@ ProjectXodeon uses the existing PTP v3 OSL protocol for package compatibility. I
 
 **Trust warning:** OSL packages contain executable code. ProjectXodeon does not sandbox OSLs or verify their signatures. Only load packages from sources you trust.
 
-Start with [Quick start](../fast_start.md). The Windows package includes `collections`, `convert`, `echo`, `json`, `math`, `random`, `system`, `text`, `time` and `validate`. The English prompt lists the available archives without running them.
+Start with [Quick start](../fast_start.md). The Windows ZIP contains the English terminal, documentation and three empty folders. No libraries, scripts, tests or saved settings are included.
 
 ## Project contents
 
 | Path | Purpose |
 |---|---|
 | `ProjectXodeon.exe` | Portable Windows terminal. |
-| `osl/` | The ten included OSL libraries and their runtimes. |
-| `osc/welcome.osc` | Example script using the echo, math and text libraries. |
+| `osl/` | Empty folder for optional libraries. |
+| `osc/` | Empty folder for your scripts. |
+| `filesystem/` | Empty folder for data. |
 | <code>intern/osl-roots/</code> | Permanently installed OSL versions. |
 | <code>intern/temp-osl/</code> | Session imports and staging files; stale session data is cleaned at startup. |
 | <code>intern/installed-osls.json</code> | Persistent plugin registry, created on first permanent install. |
@@ -25,12 +26,13 @@ Start with [Quick start](../fast_start.md). The Windows package includes `collec
 The runnable EXE belongs at the top level of the ZIP, beside the three external data folders:
 
 ~~~text
-ProjectXodeon/
+Project Xodeon v0.3.1/
 ├── ProjectXodeon.exe
 ├── filesystem/
 ├── osc/
 ├── osl/
-└── paths.json                    # created when paths are changed
+├── fast_start.md
+└── README/
 ~~~
 
 When the EXE starts, it automatically uses sibling <code>filesystem/</code>, <code>osc/</code>, and <code>osl/</code> folders if they exist. Extract the whole ZIP before starting the terminal. If one is absent and has no saved path, the relevant command reports <code>path_not_configured</code>. Use the <code>path</code> command to change a folder; changes are saved in <code>paths.json</code> beside the EXE and take precedence over sibling defaults. The EXE does not modify itself.
@@ -42,6 +44,8 @@ Open <code>ProjectXodeon.exe</code> in the extracted folder. Type <code>help</co
 For the short setup instructions, see [Quick start](../fast_start.md).
 
 ## Common commands
+
+Library and script examples require the corresponding files, supplied separately.
 
 - <code>osl.list</code> lists available OSL archives in the selected folder.
 
@@ -57,7 +61,7 @@ For the short setup instructions, see [Quick start](../fast_start.md).
 
 ## Portable storage
 
-ProjectXodeon writes folder settings, installed libraries and temporary session data next to the executable. Extract it into a writable folder. Each bundled library supplies its own runtime.
+ProjectXodeon writes folder settings, installed libraries and temporary session data next to the executable. Extract it into a writable folder. Each optional library supplies its own runtime.
 
 The full interface, protocol, registry behavior, OSC syntax, and security limits are described in the [complete project documentation](PROJECTXODEON-DOCUMENTATIE.md). The [OSL and OSC Maker Guide](OSL-OSC-MAKER-GUIDE.md) explains how to prepare packages and scripts.
 
