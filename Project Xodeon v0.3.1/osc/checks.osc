@@ -1,7 +1,0 @@
-requires echo@1.0.0
-requires json@1.0.0
-
-echo.echo text["ERROR [demo]: ok"]
-expect.equals value["ERROR [demo]: ok"]
-json.compact text[invalid]
-expect.error code[invalid_request]

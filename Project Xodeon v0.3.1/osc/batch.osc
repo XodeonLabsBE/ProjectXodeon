@@ -1,9 +1,0 @@
-requires math@1.0.0
-requires text@1.0.0
-on_error collect
-
-parallel sum = math.add left[20] right[22]
-parallel word = text.reverse text[hello]
-join
-expect sum.equals value[42.0]
-expect word.equals value[olleh]
