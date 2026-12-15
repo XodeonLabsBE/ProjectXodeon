@@ -9,9 +9,9 @@ Project Xodeon separates the terminal, the code that implements a command and th
 | Component | Responsibility |
 | --- | --- |
 | `ProjectXodeon.exe` | Parses input, checks command schemas, manages imports and starts library processes |
-| `osl/` | Holds removable ZIP-format library archives with the `.osl` extension |
-| `osc/` | Holds plain-text scripts with the `.osc` extension |
-| `filesystem/` | Supplies the default data directory to library processes |
+| `folders/osl/` | Holds removable ZIP-format library archives with the `.osl` extension |
+| `folders/osc/` | Holds plain-text scripts with the `.osc` extension |
+| `folders/filesystem/` | Supplies the default data directory to library processes |
 | `fast_start.md` and `README/` | Describe startup, terminal commands, script grammar, the library protocol and limitations |
 
 ### From command to response

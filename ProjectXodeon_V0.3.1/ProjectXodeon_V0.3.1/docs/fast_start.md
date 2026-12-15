@@ -6,8 +6,8 @@ Project Xodeon is a portable English-language terminal for Windows 10 and 11 x64
 
 | What you want | Where to get it | What you start with |
 | --- | --- | --- |
-| A clean workspace | [Windows ZIP](https://github.com/XodeonLabsBE/ProjectXodeon/raw/refs/heads/main/ProjectXodeon_V0.3.1.zip) | The EXE, offline guides and empty `osl/`, `osc/` and `filesystem/` folders |
-| Starter libraries and scripts | [Project Xodeon v0.3.1 on main](https://github.com/XodeonLabsBE/ProjectXodeon/tree/main/Project%20Xodeon%20v0.3.1) | The same EXE and guides, ten removable OSLs, five editable OSC scripts and an empty `filesystem/` |
+| A clean workspace | [Windows ZIP](https://github.com/XodeonLabsBE/ProjectXodeon/raw/refs/heads/main/ProjectXodeon_V0.3.1.zip) | The EXE, offline guides and empty folders under `folders/osl/`, `folders/osc/` and `folders/filesystem/` |
+| Starter libraries and scripts | [Project Xodeon v0.3.1 on main](https://github.com/XodeonLabsBE/ProjectXodeon/tree/main/Project%20Xodeon%20v0.3.1) | The same EXE and guides, ten removable OSLs, five editable OSC scripts and an empty `folders/filesystem/` |
 | One library | [Browse individual OSL files](https://github.com/XodeonLabsBE/ProjectXodeon/tree/main/default%20osl%27s) | Copy the selected `.osl` file into your active `osl/` folder |
 
 For the clean package, choose `ProjectXodeon_V0.3.1.zip`. GitHub’s **Code → Download ZIP** downloads the entire repository. For the ten-library setup, extract the repository and open its **Project Xodeon v0.3.1** subfolder. You can also use that subfolder in a clone of `main`. Keep the executable and its folders together.
@@ -23,7 +23,7 @@ For the clean package, choose `ProjectXodeon_V0.3.1.zip`. GitHub’s **Code → 
 
 ## Folder settings
 
-`path` reports the paths in use. The defaults are `osl/` for library archives, `osc/` for scripts and `filesystem/` for data. Without a saved configuration the Windows starter creates missing default folders beside the EXE. This matters when a Git client omits empty folders.
+`path` reports the paths in use. The package is configured by `paths.json` to use `folders/osl/` for library archives, `folders/osc/` for scripts and `folders/filesystem/` for data. It does not create new default folders beside the EXE.
 
 To use another location, substitute your own paths in these commands.
 

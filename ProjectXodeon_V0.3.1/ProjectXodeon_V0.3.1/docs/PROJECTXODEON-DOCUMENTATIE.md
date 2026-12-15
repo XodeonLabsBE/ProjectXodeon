@@ -73,7 +73,7 @@ The runner stages installations and commits them after a successful probe. It us
 
 ## Folder settings
 
-`path` reports the paths in use. The defaults are `osl/` for library archives, `osc/` for scripts and `filesystem/` for data. Without a saved configuration the Windows starter creates missing default folders beside the EXE. This matters when a Git client omits empty folders.
+`path` reports the paths in use. The package is configured by `paths.json` to use `folders/osl/` for library archives, `folders/osc/` for scripts and `folders/filesystem/` for data. It does not create new default folders beside the EXE.
 
 To use another location, substitute your own paths in these commands.
 
