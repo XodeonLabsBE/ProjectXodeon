@@ -1,0 +1,9 @@
+requires convert@1.0.0
+requires validate@1.0.0
+
+validate.number text[20]
+expect.equals value[true]
+convert.celsius_to_fahrenheit value[20]
+expect.equals value[68.0]
+convert.fahrenheit_to_celsius value[68]
+expect.equals value[20.0]
