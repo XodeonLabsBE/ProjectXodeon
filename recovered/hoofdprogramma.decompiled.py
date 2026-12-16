@@ -13,10 +13,12 @@ from importlib.machinery import SourcelessFileLoader
 from importlib.util import module_from_spec, spec_from_loader
 from pathlib import Path
 import sys
+import os
 
 
 BYTECODE_PATH = Path(__file__).with_name("hoofdprogramma.pyc")
 MODULE_NAME = "_projectxodeon_recovered"
+RECOVERED_DIR = Path(__file__).resolve().parent
 
 
 def load_recovered_module():
@@ -35,6 +37,7 @@ def load_recovered_module():
 
 
 def main() -> int:
+    os.chdir(RECOVERED_DIR)
     module = load_recovered_module()
     return int(module.main())
 
