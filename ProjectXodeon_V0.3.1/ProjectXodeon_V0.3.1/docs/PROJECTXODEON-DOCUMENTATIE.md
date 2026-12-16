@@ -1,6 +1,6 @@
 # Project Xodeon v0.3.1 · Command reference
 
-[Quick start](../fast_start.md) · [Guides](README.md) · [OSL and OSC formats](OSL-OSC-MAKER-GUIDE.md)
+[Quick start](fast_start.md) · [Guides](README.md) · [OSL and OSC formats](OSL-OSC-MAKER-GUIDE.md)
 
 ## Terminal commands
 

@@ -42,4 +42,4 @@ The runner creates missing directories and saves your choices in `paths.json` be
 
 Close the terminal and keep a backup of your archives, scripts and data. Extract v0.3.1 into a fresh writable folder. Open it, check `path`, then bring over the files you need. Reinstall permanent libraries from trusted archives. Avoid copying old session, lock or staging files.
 
-[Runner guide](README/README.md) · [Command reference](README/PROJECTXODEON-DOCUMENTATIE.md) · [Troubleshooting](README/PROJECTXODEON-DOCUMENTATIE.md#troubleshooting)
+[Runner guide](README.md) · [Command reference](PROJECTXODEON-DOCUMENTATIE.md) · [Troubleshooting](PROJECTXODEON-DOCUMENTATIE.md#troubleshooting)

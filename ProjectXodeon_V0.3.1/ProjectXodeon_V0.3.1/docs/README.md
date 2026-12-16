@@ -1,6 +1,6 @@
 # Project Xodeon v0.3.1 · Runner guide
 
-[Setup](../fast_start.md) · [Commands](PROJECTXODEON-DOCUMENTATIE.md) · [Protocol and grammar](OSL-OSC-MAKER-GUIDE.md) · [Limitations](ROADMAP.md)
+[Setup](fast_start.md) · [Commands](PROJECTXODEON-DOCUMENTATIE.md) · [Protocol and grammar](OSL-OSC-MAKER-GUIDE.md) · [Limitations](ROADMAP.md)
 
 ## How the runner works
 

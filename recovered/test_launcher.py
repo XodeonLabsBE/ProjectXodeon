@@ -1,9 +1,12 @@
+import importlib.util
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 
 RECOVERED_DIR = Path(__file__).resolve().parent
@@ -13,6 +16,14 @@ PYTHON = shutil.which("python3.12") or sys.executable
 
 
 class RecoveredLauncherTests(unittest.TestCase):
+    def load_launcher_module(self):
+        spec = importlib.util.spec_from_file_location("projectxodeon_test_launcher", LAUNCHER)
+        self.assertIsNotNone(spec)
+        self.assertIsNotNone(spec.loader)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
     def test_recovered_artifacts_exist(self):
         self.assertTrue(LAUNCHER.is_file())
         self.assertTrue(BYTECODE.is_file())
@@ -21,6 +32,13 @@ class RecoveredLauncherTests(unittest.TestCase):
         compile(LAUNCHER.read_text(encoding="utf-8"), str(LAUNCHER), "exec")
 
     def test_launcher_starts_terminal_and_accepts_exit(self):
+        intern_existed = (RECOVERED_DIR / "intern").exists()
+        if not intern_existed:
+            self.addCleanup(
+                lambda: shutil.rmtree(RECOVERED_DIR / "intern")
+                if (RECOVERED_DIR / "intern").exists()
+                else None
+            )
         with tempfile.TemporaryDirectory(prefix="projectxodeon-launch-") as temp_dir:
             external_cwd = Path(temp_dir)
             result = subprocess.run(
@@ -36,6 +54,14 @@ class RecoveredLauncherTests(unittest.TestCase):
         self.assertIn("ProjectXodeon", result.stdout)
         self.assertIn("ProjectXodeon>", result.stdout)
         self.assertTrue((RECOVERED_DIR / "intern").is_dir())
+
+    def test_main_restores_the_previous_working_directory(self):
+        launcher = self.load_launcher_module()
+        previous_cwd = Path.cwd()
+        fake_module = SimpleNamespace(main=lambda: 0)
+        with patch.object(launcher, "load_recovered_module", return_value=fake_module):
+            self.assertEqual(launcher.main(), 0)
+        self.assertEqual(Path.cwd(), previous_cwd)
 
 
 if __name__ == "__main__":

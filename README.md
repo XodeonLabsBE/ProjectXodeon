@@ -29,13 +29,13 @@ For the clean package, choose `ProjectXodeon_V0.3.1.zip`. GitHub’s **Code → 
 
 | Subject | Reference |
 | --- | --- |
-| Installation and folder settings | [Quick start](https://github.com/XodeonLabsBE/ProjectXodeon/blob/main/docs/fast_start.md) |
-| Runner architecture and session state | [Runner guide](https://github.com/XodeonLabsBE/ProjectXodeon/blob/main/docs/README/README.md) |
-| Commands, settings and errors | [Terminal reference](https://github.com/XodeonLabsBE/ProjectXodeon/blob/main/docs/README/PROJECTXODEON-DOCUMENTATIE.md) |
-| Library format, process protocol and script grammar | [OSL and OSC specification](https://github.com/XodeonLabsBE/ProjectXodeon/blob/main/docs/README/OSL-OSC-MAKER-GUIDE.md) |
-| Current behavior and limitations | [Version notes](https://github.com/XodeonLabsBE/ProjectXodeon/blob/main/docs/README/ROADMAP.md) |
-| Test libraries, commands and inputs | [OSL catalog](https://github.com/XodeonLabsBE/ProjectXodeon/blob/main/docs/OSL-LIBRARIES.md) |
-| Test scripts, dependencies and purpose | [OSC catalog](https://github.com/XodeonLabsBE/ProjectXodeon/blob/main/docs/OSC-SCRIPTS.md) |
+| Installation and folder settings | [Quick start](https://github.com/XodeonLabsBE/ProjectXodeon/blob/main/ProjectXodeon_V0.3.1/ProjectXodeon_V0.3.1/docs/fast_start.md) |
+| Runner architecture and session state | [Runner guide](https://github.com/XodeonLabsBE/ProjectXodeon/blob/main/ProjectXodeon_V0.3.1/ProjectXodeon_V0.3.1/docs/README.md) |
+| Commands, settings and errors | [Terminal reference](https://github.com/XodeonLabsBE/ProjectXodeon/blob/main/ProjectXodeon_V0.3.1/ProjectXodeon_V0.3.1/docs/PROJECTXODEON-DOCUMENTATIE.md) |
+| Library format, process protocol and script grammar | [OSL and OSC specification](https://github.com/XodeonLabsBE/ProjectXodeon/blob/main/ProjectXodeon_V0.3.1/ProjectXodeon_V0.3.1/docs/OSL-OSC-MAKER-GUIDE.md) |
+| Current behavior and limitations | [Version notes](https://github.com/XodeonLabsBE/ProjectXodeon/blob/main/ProjectXodeon_V0.3.1/ProjectXodeon_V0.3.1/docs/ROADMAP.md) |
+| Test libraries, commands and inputs | [OSL catalog](https://github.com/XodeonLabsBE/ProjectXodeon/blob/main/ProjectXodeon_V0.3.1/ProjectXodeon_V0.3.1/docs/OSL-LIBRARIES.md) |
+| Test scripts, dependencies and purpose | [OSC catalog](https://github.com/XodeonLabsBE/ProjectXodeon/blob/main/ProjectXodeon_V0.3.1/ProjectXodeon_V0.3.1/docs/OSC-SCRIPTS.md) |
 
 ## Library management
 

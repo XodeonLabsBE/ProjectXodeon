@@ -10,10 +10,10 @@ support is incomplete and it can produce invalid or lossy source.
 from __future__ import annotations
 
 from importlib.machinery import SourcelessFileLoader
+import os
+import sys
 from importlib.util import module_from_spec, spec_from_loader
 from pathlib import Path
-import sys
-import os
 
 
 BYTECODE_PATH = Path(__file__).with_name("hoofdprogramma.pyc")
@@ -37,9 +37,13 @@ def load_recovered_module():
 
 
 def main() -> int:
-    os.chdir(RECOVERED_DIR)
-    module = load_recovered_module()
-    return int(module.main())
+    previous_cwd = Path.cwd()
+    try:
+        os.chdir(RECOVERED_DIR)
+        module = load_recovered_module()
+        return int(module.main())
+    finally:
+        os.chdir(previous_cwd)
 
 
 if __name__ == "__main__":
