@@ -5,7 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from types import SimpleNamespace
+from types import ModuleType, SimpleNamespace
 from unittest.mock import patch
 
 
@@ -16,7 +16,7 @@ PYTHON = shutil.which("python3.12") or sys.executable
 
 
 class RecoveredLauncherTests(unittest.TestCase):
-    def load_launcher_module(self):
+    def load_launcher_module(self) -> ModuleType:
         spec = importlib.util.spec_from_file_location("projectxodeon_test_launcher", LAUNCHER)
         self.assertIsNotNone(spec)
         self.assertIsNotNone(spec.loader)
@@ -62,6 +62,15 @@ class RecoveredLauncherTests(unittest.TestCase):
         with patch.object(launcher, "load_recovered_module", return_value=fake_module):
             self.assertEqual(launcher.main(), 0)
         self.assertEqual(Path.cwd(), previous_cwd)
+        self.assertNotIn(launcher.MODULE_NAME, sys.modules)
+
+    def test_main_rejects_a_missing_callable_entrypoint(self):
+        launcher = self.load_launcher_module()
+        fake_module = SimpleNamespace()
+        with patch.object(launcher, "load_recovered_module", return_value=fake_module):
+            with self.assertRaisesRegex(RuntimeError, "callable main"):
+                launcher.main()
+        self.assertNotIn(launcher.MODULE_NAME, sys.modules)
 
 
 if __name__ == "__main__":
