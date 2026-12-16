@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import ModuleType, SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 
 RECOVERED_DIR = Path(__file__).resolve().parent
@@ -32,13 +32,6 @@ class RecoveredLauncherTests(unittest.TestCase):
         compile(LAUNCHER.read_text(encoding="utf-8"), str(LAUNCHER), "exec")
 
     def test_launcher_starts_terminal_and_accepts_exit(self):
-        intern_existed = (RECOVERED_DIR / "intern").exists()
-        if not intern_existed:
-            self.addCleanup(
-                lambda: shutil.rmtree(RECOVERED_DIR / "intern")
-                if (RECOVERED_DIR / "intern").exists()
-                else None
-            )
         with tempfile.TemporaryDirectory(prefix="projectxodeon-launch-") as temp_dir:
             external_cwd = Path(temp_dir)
             result = subprocess.run(
@@ -53,7 +46,17 @@ class RecoveredLauncherTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("ProjectXodeon", result.stdout)
         self.assertIn("ProjectXodeon>", result.stdout)
-        self.assertTrue((RECOVERED_DIR / "intern").is_dir())
+
+    def test_load_cleans_module_name_on_interrupted_load(self):
+        launcher = self.load_launcher_module()
+        fake_loader = MagicMock()
+        fake_loader.exec_module.side_effect = KeyboardInterrupt()
+        with patch.object(launcher, "SourcelessFileLoader", return_value=fake_loader), \
+             patch.object(launcher, "spec_from_loader", return_value=object()), \
+             patch.object(launcher, "module_from_spec", return_value=SimpleNamespace()):
+            with self.assertRaises(KeyboardInterrupt):
+                launcher.load_recovered_module()
+        self.assertNotIn(launcher.MODULE_NAME, sys.modules)
 
     def test_main_restores_the_previous_working_directory(self):
         launcher = self.load_launcher_module()

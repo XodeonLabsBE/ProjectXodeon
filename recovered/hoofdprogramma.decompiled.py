@@ -37,7 +37,7 @@ def load_recovered_module() -> ModuleType:
     sys.modules[MODULE_NAME] = module
     try:
         loader.exec_module(module)
-    except Exception:
+    except BaseException:
         sys.modules.pop(MODULE_NAME, None)
         raise
     return module
