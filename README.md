@@ -1,3 +1,5 @@
+> Project Xodeon is paused.
+
 # Project Xodeon v0.3.1
 
 [![Download the clean Windows x64 ZIP](windows-button.png)](https://github.com/XodeonLabsBE/ProjectXodeon/raw/refs/heads/main/ProjectXodeon_V0.3.1.zip)
